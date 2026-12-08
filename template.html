@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🏒 TPE Bats 資訊站</title>
+<style>
+/*__CSS__*/
+
+  /* ===== 靜態頁專用：同步列 ===== */
+  #sync-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; font-size: 12px; color: #888; }
+  #sync-bar .btn-sm { margin: 0; }
+  #sync-msg { color: #aaa; }
+  #stale-banner { display: none; background: #0a2a4a; border: 1px solid #3498db; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; color: #9cf; cursor: pointer; }
+  #sync-settings { display: none; background: #1a1a1a; border: 1px solid #333; border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 13px; color: #ccc; line-height: 1.7; }
+  #sync-settings a { color: #4af; }
+  #sync-token { background: #111; color: #fff; border: 1px solid #333; border-radius: 10px; padding: 10px; font-size: 13px; width: 100%; margin: 8px 0; }
+</style>
+</head>
+<body>
+<div id="stale-banner" onclick="reloadLatest()">🔄 有新的同步資料，點此重新載入</div>
+
+<h1>🏒 TPE Bats 資訊站</h1>
+<p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
+
+<div id="sync-bar">
+  <span id="sync-info">最後同步：__BUILT_DISPLAY__（__SOURCE_LABEL__）</span>
+  <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
+  <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
+  <span id="sync-msg"></span>
+</div>
+
+<div id="sync-settings">
+  <b>手動同步設定</b>（每台裝置只需設定一次）<br>
+  1. 開啟 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 建立 Fine-grained token</a><br>
+  2. Repository access 選「Only select repositories」→ <b>tpe-bats-info</b>；Permissions → Repository permissions → <b>Actions：Read and write</b><br>
+  3. 產生後把 Token 貼到下方儲存。只存在這台裝置的瀏覽器，且只能觸發這個 repo 的同步，不能改程式碼。
+  <input type="password" id="sync-token" placeholder="github_pat_..." autocomplete="off">
+  <button class="btn green btn-sm" onclick="saveSyncToken()">儲存</button>
+  <button class="btn gray btn-sm" onclick="clearSyncToken()">清除</button>
+  <span id="token-state"></span>
+</div>
+
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('calendar', this)" style="white-space:nowrap">📅 行事曆</button>
+    <button class="tab" onclick="switchTab('ct', this)" style="white-space:nowrap">🏒 培訓隊</button>
+  </div>
+</div>
+
+<!--__PANELS__-->
+
+<script>
+/*__JS__*/
+</script>
+
+<script>
+// ===== 靜態頁外殼：分頁切換 + 同步 =====
+const BUILT = __BUILT_JSON__;
+const SYNC_REPO = 'mastalk1024/tpe-bats-info';
+const SYNC_WORKFLOW = 'sync.yml';
+const TOKEN_KEY = 'tpe_bats_sync_token';
+let ctReady = false;
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  el.classList.add('active');
+  if (tab === 'ct' && !ctReady) { ctReady = true; ctSwitch('t'); }
+}
+
+function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+function setMsg(text) { document.getElementById('sync-msg').textContent = text || ''; }
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function toggleSyncSettings() {
+  const box = document.getElementById('sync-settings');
+  box.style.display = box.style.display === 'block' ? 'none' : 'block';
+  document.getElementById('token-state').textContent = getToken() ? '✅ 這台裝置已儲存 Token' : '尚未儲存 Token';
+}
+
+function saveSyncToken() {
+  const v = document.getElementById('sync-token').value.trim();
+  if (!v) { document.getElementById('token-state').textContent = '請先貼上 Token'; return; }
+  try { localStorage.setItem(TOKEN_KEY, v); } catch (e) { document.getElementById('token-state').textContent = '❌ 瀏覽器不允許儲存'; return; }
+  document.getElementById('sync-token').value = '';
+  document.getElementById('token-state').textContent = '✅ 已儲存';
+}
+
+function clearSyncToken() {
+  try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  document.getElementById('token-state').textContent = '已清除';
+}
+
+function reloadLatest() {
+  location.replace(location.pathname + '?v=' + Date.now());
+}
+
+async function fetchVersion() {
+  const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+  return await r.json();
+}
+
+async function syncNow() {
+  const btn = document.getElementById('sync-btn');
+  const token = getToken();
+  if (!token) {
+    toggleSyncSettings();
+    setMsg('請先設定 Token');
+    return;
+  }
+  btn.disabled = true;
+  setMsg('⏳ 觸發同步中…');
+  let res;
+  try {
+    res = await fetch(`https://api.github.com/repos/${SYNC_REPO}/actions/workflows/${SYNC_WORKFLOW}/dispatches`, {
+      method: 'POST',
+      headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main' }),
+    });
+  } catch (e) {
+    setMsg('❌ 網路錯誤，請稍後再試');
+    btn.disabled = false;
+    return;
+  }
+  if (res.status !== 204) {
+    const hint = (res.status === 401) ? 'Token 無效或已過期'
+               : (res.status === 403 || res.status === 404) ? 'Token 權限不足（需 tpe-bats-info 的 Actions：Read and write）'
+               : '狀態碼 ' + res.status;
+    setMsg('❌ 同步失敗：' + hint);
+    if (res.status === 401 || res.status === 403 || res.status === 404) toggleSyncSettings();
+    btn.disabled = false;
+    return;
+  }
+  setMsg('⏳ 已觸發，正在同步（約 1～3 分鐘）…');
+  const started = Date.now();
+  while (Date.now() - started < 8 * 60 * 1000) {
+    await sleep(10000);
+    try {
+      const v = await fetchVersion();
+      if (v.built_epoch > BUILT.epoch) {
+        setMsg('✅ 同步完成，重新載入…');
+        setTimeout(() => location.replace(location.pathname + '?v=' + v.built_epoch), 600);
+        return;
+      }
+    } catch (e) { /* 繼續等 */ }
+  }
+  setMsg('⚠️ 等待逾時，請稍後重新整理，或到 GitHub Actions 查看執行狀況');
+  btn.disabled = false;
+}
+
+// 開啟頁面 / 切回頁面時，檢查有沒有比目前顯示更新的同步結果
+async function checkNew() {
+  try {
+    const v = await fetchVersion();
+    if (v.built_epoch > BUILT.epoch) document.getElementById('stale-banner').style.display = 'block';
+  } catch (e) { /* 本機開檔或離線時略過 */ }
+}
+checkNew();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNew(); });
+</script>
+</body>
+</html>

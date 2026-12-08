@@ -1,0 +1,39 @@
+name: Sync from Render
+
+# 每天台灣時間 12:00（UTC 04:00）自動同步；也可手動執行（網頁上的「立即同步」就是呼叫這個）。
+# GitHub 的排程可能延遲數分鐘到數十分鐘，屬正常現象。
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build static page from Render
+        run: python3 scripts/build.py
+
+      # 每次都會更新 version.json 的時間戳，所以每天都會有 commit，
+      # 同時避免公開 repo 因 60 天沒有活動而被 GitHub 停用排程。
+      - name: Commit and push
+        run: |
+          git config user.name "tpe-bats-sync[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html version.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "sync: $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+            git push
+          fi
