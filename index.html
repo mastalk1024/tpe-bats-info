@@ -97,7 +97,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/08 21:01（Render）</span>
+  <span id="sync-info">最後同步：12/09 12:23（Render）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <span id="sync-msg"></span>
@@ -149,7 +149,7 @@
     <button id="cal-btn-tpe" onclick="calSwitch('tpe')" class="btn" style="flex:1;margin:0">🏒 TPE Bats</button>
     <button id="cal-btn-jr" onclick="calSwitch('jr')" class="btn gray" style="flex:1;margin:0">📺 JR LIVE</button>
   </div>
-  <iframe id="cal-frame" src="https://calendar.google.com/calendar/embed?src=khe3f3dl9stgbac0s065ngchgc%40group.calendar.google.com&color=%23457357&src=km302edatkfnab5c6pbiov357c%40group.calendar.google.com&color=%2348eb28&src=n49hmtqf92j6p9u34hsu12k91s%40group.calendar.google.com&color=%2300C6C6&ctz=Asia%2FTaipei&mode=DAY&showCalendars=1&showTitle=0&showTabs=1&showNav=1&showPrint=0&showTz=0"
+  <iframe id="cal-frame" src="https://calendar.google.com/calendar/embed?src=khe3f3dl9stgbac0s065ngchgc%40group.calendar.google.com&color=%23457357&src=km302edatkfnab5c6pbiov357c%40group.calendar.google.com&color=%2348eb28&src=n49hmtqf92j6p9u34hsu12k91s%40group.calendar.google.com&color=%2300C6C6&ctz=Asia%2FTaipei&mode=AGENDA&showCalendars=1&showTitle=0&showTabs=1&showNav=1&showPrint=0&showTz=0"
     style="border:0; width:100%; height:650px; border-radius:10px" frameborder="0" scrolling="no"></iframe>
 </div>
 
@@ -163,8 +163,8 @@ function setLog(id, msg) {
 
 function calSwitch(which) {
   const URLS = {
-    tpe: 'https://calendar.google.com/calendar/embed?src=khe3f3dl9stgbac0s065ngchgc%40group.calendar.google.com&color=%23457357&src=km302edatkfnab5c6pbiov357c%40group.calendar.google.com&color=%2348eb28&src=n49hmtqf92j6p9u34hsu12k91s%40group.calendar.google.com&color=%2300C6C6&ctz=Asia%2FTaipei&mode=DAY&showCalendars=1&showTitle=0&showTabs=1&showNav=1&showPrint=0&showTz=0',
-    jr: 'https://calendar.google.com/calendar/embed?src=a3b8f09e148994e011428de4399a00c6c74964917637475ac0852cf0280ef9a9%40group.calendar.google.com&color=%23D81B60&ctz=Asia%2FTaipei&mode=DAY&showCalendars=0&showTitle=0&showTabs=1&showNav=1&showPrint=0&showTz=0',
+    tpe: 'https://calendar.google.com/calendar/embed?src=khe3f3dl9stgbac0s065ngchgc%40group.calendar.google.com&color=%23457357&src=km302edatkfnab5c6pbiov357c%40group.calendar.google.com&color=%2348eb28&src=n49hmtqf92j6p9u34hsu12k91s%40group.calendar.google.com&color=%2300C6C6&ctz=Asia%2FTaipei&mode=AGENDA&showCalendars=1&showTitle=0&showTabs=1&showNav=1&showPrint=0&showTz=0',
+    jr: 'https://calendar.google.com/calendar/embed?src=a3b8f09e148994e011428de4399a00c6c74964917637475ac0852cf0280ef9a9%40group.calendar.google.com&color=%23D81B60&ctz=Asia%2FTaipei&mode=AGENDA&showCalendars=0&showTitle=0&showTabs=1&showNav=1&showPrint=0&showTz=0',
   };
   document.getElementById('cal-frame').src = URLS[which];
   document.getElementById('cal-btn-tpe').className = which==='tpe' ? 'btn' : 'btn gray';
@@ -334,7 +334,21 @@ const CT_SCHEDULE = [
       {g:1,fitness:'20:30-21:15',fitnessTeams:'中華藍+中華紅',time:'21:30-22:45',home:'中華藍',away:'中華紅'},
       {g:2,fitness:'22:00-22:45',fitnessTeams:'中華白+中華黑',time:'23:00-00:15',home:'中華白',away:'中華黑'},
     ]},
-    { date:'12/30', day:'三', md:'1230', games:[
+    { date:'12/28', day:'一', md:'1228', loc:'🇭🇰 元旦杯（香港）U18・暫定賽程・香港=台灣時間', games:[
+      {g:1,time:'19:00-21:00',home:'男U18 香港',away:'男U18 中華台北'},
+    ]},
+    { date:'12/29', day:'二', md:'1229', loc:'🇭🇰 元旦杯（香港）U18・暫定賽程・香港=台灣時間', games:[
+      {g:3,time:'08:00-10:00',home:'女U18 中華台北',away:'女U18 香港'},
+      {g:4,time:'10:15-12:15',home:'男U18 中華台北',away:'男U18 蒙古'},
+      {g:7,time:'17:00-19:00',home:'男U18 泰國',away:'男U18 中華台北'},
+      {g:9,time:'21:30-23:30',home:'女U18 泰國',away:'女U18 中華台北'},
+    ]},
+    { date:'12/30', day:'三', md:'1230', loc:'🇭🇰 元旦杯（香港）U18・暫定賽程・香港=台灣時間', games:[
+      {g:10,time:'10:00-12:00',home:'女U18 第2名',away:'女U18 第3名',localTime:'元旦杯季軍賽・待排名'},
+      {g:11,time:'13:00-15:00',home:'男U18 第3名',away:'男U18 第4名',localTime:'元旦杯・待排名'},
+      {g:12,time:'16:00-18:00',home:'男U18 第2名',away:'男U18 第1名',localTime:'元旦杯決賽・待排名'},
+      {g:13,time:'19:00-21:00',home:'女U18 G10勝者',away:'女U18 第1名',localTime:'元旦杯決賽・待排名'},
+
       {g:1,fitness:'20:30-21:15',fitnessTeams:'中華藍+中華白',time:'21:30-22:45',home:'中華藍',away:'中華白'},
       {g:2,fitness:'22:00-22:45',fitnessTeams:'中華黑+中華紅',time:'23:00-00:15',home:'中華黑',away:'中華紅'},
     ]},
@@ -916,7 +930,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1796734884, "at": "2026-12-08T21:01:24+08:00", "display": "12/08 21:01", "source": "render"};
+const BUILT = {"epoch": 1796790223, "at": "2026-12-09T12:23:43+08:00", "display": "12/09 12:23", "source": "render"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
