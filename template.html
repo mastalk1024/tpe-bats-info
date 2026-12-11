@@ -57,6 +57,7 @@
   <div style="display:flex;gap:8px;margin-bottom:12px">
     <button id="eq-b-ice" class="btn btn-sm" onclick="eqSwitch('ice')" style="flex:1">🧊 冰上曲棍球</button>
     <button id="eq-b-inline" class="btn gray btn-sm" onclick="eqSwitch('inline')" style="flex:1">🛼 路上曲棍球</button>
+    <button id="eq-b-goalie" class="btn gray btn-sm" onclick="eqSwitch('goalie')" style="flex:1">🥅 守門員</button>
   </div>
   <div style="background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:12px;margin-bottom:12px">
     <div style="display:flex;justify-content:space-between;align-items:baseline"><span><b id="eq-n" style="font-size:22px">0</b> <span id="eq-t" style="color:#888">/ 0</span></span><span style="color:#888;font-size:13px">已備齊</span></div>
@@ -93,6 +94,9 @@ const EQ = {
   ice: { tip: '最容易拿錯：冰上穿的是冰刀鞋、用的是冰球桿。出國比賽記得先把備用刀刃磨好，護照和外幣放在隨身包，不要丟進裝備袋托運。', groups: [
     ['基本裝備', '每次都要帶', ['頭盔（含面罩）','護頸','護胸','護肘','手套','護齒（牙套）','球衣','排汗內搭衣','冰球褲（吊帶）','護襠','護腿（護脛）','球襪','冰刀鞋','冰刀套','球桿（2~3支）','備用刀刃（先磨好）','冰球','球桿膠帶','備用鞋帶','水壺','毛巾','換洗衣物','裝備袋']],
     ['國外比賽追加', '出國才需要', ['護照','外幣','Apple Pay（信用卡）','電子秤（行李秤重）','急救包','耳溫槍','藥品及酵素','拖鞋','轉接頭及延長線']] ] },
+  goalie: { tip: '守門員專用清單（冰上）。守門員裝備重又貴，出發前先確認護具綁帶、冰刀刃口和面罩狀況；出國比賽記得提早確認航空公司對裝備袋的重量與托運規定，護照和外幣放隨身包。', groups: [
+    ['守門員基本裝備', '每次都要帶', ['守門員面罩（含面罩）','護喉','護頸','護胸護肩（胸甲）','護肘','守門員手套（接球手）','守門員手套（檔球手）','守門員褲（護褲）','護襠（護檔）','護腿（腿護具）','守門員冰刀鞋','冰刀套','守門員球桿','備用球桿','球桿膠帶','護齒（牙套）','球衣','排汗內搭衣','球襪','備用刀刃（先磨好）','備用鞋帶','水壺','毛巾','換洗衣物','裝備袋（守門員專用）']],
+    ['國外比賽追加', '出國才需要', ['護照','外幣','Apple Pay（信用卡）','電子秤（行李秤重）','急救包','耳溫槍','藥品及酵素','拖鞋','轉接頭及延長線']] ] },
   inline: { tip: '最容易拿錯：路上穿的是直排輪鞋、用的是路上刀片球桿。護具可以比冰上輕一點，但護齒、手套、護腿一樣都要帶；出發前先檢查輪子，備用輪帶 2~4 顆。', groups: [
     ['基本裝備', '每次都要帶', ['頭盔','護胸軟甲','護肘','手套','護齒（牙套）','球衣','排汗內搭衣','球褲','護襠','護腿（護脛）','球襪','直排輪鞋','備用輪（2~4顆）','球桿（路上刀片）','路球','球桿膠帶','水壺','毛巾','裝備袋']],
     ['全國賽追加', '全國賽才需要', ['戶籍謄本','急救包','耳溫槍','藥品及酵素','拖鞋','轉接頭及延長線']] ] }
@@ -108,6 +112,7 @@ function eqRender() {
   const st = eqLoad(), d = EQ[eqMode];
   document.getElementById('eq-b-ice').className = 'btn btn-sm' + (eqMode === 'ice' ? '' : ' gray');
   document.getElementById('eq-b-inline').className = 'btn btn-sm' + (eqMode === 'inline' ? '' : ' gray');
+  document.getElementById('eq-b-goalie').className = 'btn btn-sm' + (eqMode === 'goalie' ? '' : ' gray');
   let html = '', total = 0, done = 0;
   d.groups.forEach(([title, badge, items]) => {
     html += `<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px"><b style="font-size:16px">${title} <span style="color:#777;font-size:12px;font-weight:normal">${items.length} 項</span></b><span style="background:#0d1f35;color:#5ab3e8;font-size:12px;padding:2px 8px;border-radius:10px">${badge}</span></div><div style="background:#1a1a1a;border:1px solid #333;border-radius:10px">`;
