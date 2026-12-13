@@ -97,7 +97,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/13 03:20（Render）</span>
+  <span id="sync-info">最後同步：12/13 23:41（Render）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <span id="sync-msg"></span>
@@ -125,12 +125,16 @@
 <!-- 國家培訓隊 -->
 <div id="tab-ct" class="panel">
   <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+    <button id="ct-btn-w" onclick="ctSwitch('w')" class="btn gray" style="flex:1;margin:0;min-width:80px">🏆 代表隊名單</button>
+    <button id="ct-btn-i" onclick="ctSwitch('i')" class="btn gray" style="flex:1;margin:0;min-width:80px">🌏 2027 IIHF</button>
     <button id="ct-btn-t" onclick="ctSwitch('t')" class="btn" style="flex:1;margin:0;min-width:80px">🗓 訓練表</button>
     <button id="ct-btn-s" onclick="ctSwitch('s')" class="btn gray" style="flex:1;margin:0;min-width:80px">📅 比賽賽程</button>
     <button id="ct-btn-g" onclick="ctSwitch('g')" class="btn gray" style="flex:1;margin:0;min-width:80px">🔠 訓練分組</button>
     <button id="ct-btn-r" onclick="ctSwitch('r')" class="btn gray" style="flex:1;margin:0;min-width:80px">👥 球員名單</button>
     <button id="ct-btn-k" onclick="ctSwitch('k')" class="btn gray" style="flex:1;margin:0;min-width:80px">🇰🇷 台韓交流賽</button>
   </div>
+  <div id="ct-w" style="display:none"></div>
+  <div id="ct-i" style="display:none"></div>
   <div id="ct-t"></div>
   <div id="ct-s" style="display:none"></div>
   <div id="ct-g" style="display:none">
@@ -386,12 +390,16 @@ function ctSwitch(tab) {
   document.getElementById('ct-g').style.display = tab==='g'?'block':'none';
   document.getElementById('ct-r').style.display = tab==='r'?'block':'none';
   document.getElementById('ct-k').style.display = tab==='k'?'block':'none';
+  document.getElementById('ct-w').style.display = tab==='w'?'block':'none';
+  document.getElementById('ct-i').style.display = tab==='i'?'block':'none';
+  document.getElementById('ct-btn-w').className = tab==='w'?'btn':'btn gray';
+  document.getElementById('ct-btn-i').className = tab==='i'?'btn':'btn gray';
   document.getElementById('ct-btn-k').className = tab==='k'?'btn':'btn gray';
   document.getElementById('ct-btn-s').className = tab==='s'?'btn':'btn gray';
   document.getElementById('ct-btn-t').className = tab==='t'?'btn':'btn gray';
   document.getElementById('ct-btn-g').className = tab==='g'?'btn':'btn gray';
   document.getElementById('ct-btn-r').className = tab==='r'?'btn':'btn gray';
-  ['ct-btn-s','ct-btn-t','ct-btn-g','ct-btn-r','ct-btn-k'].forEach(id=>{
+  ['ct-btn-w','ct-btn-s','ct-btn-t','ct-btn-g','ct-btn-r','ct-btn-k','ct-btn-i'].forEach(id=>{
     document.getElementById(id).style.flex='1';
     document.getElementById(id).style.margin='0';
   });
@@ -400,6 +408,61 @@ function ctSwitch(tab) {
   if (tab==='s') renderSchedule();
   if (tab==='t') renderTraining();
   if (tab==='k') renderKorea();
+  if (tab==='w') renderNational();
+  if (tab==='i') renderIihf2027();
+}
+
+// ===== 2027 IIHF 世界錦標賽 代表隊名單 =====
+const CT_NATIONAL = [
+  { title:'🔵 U20男子世界冰球錦標賽 第二級B組', color:'#3498db', groups:[
+    ['🥅 守門員', ['高皓瑄','陳俐龍']],
+    ['🛡 後衛', ['吳凱振','張嘉哲','許語軒','陳亭旭','陳冠捷','陳昱全','彭立閎','廖文煜']],
+    ['⛸ 前鋒', ['李立宸','卓立夏','紀凱元','郝羿翔','張允盛','彭楷竣','廖品翔','劉承桓','蔡承元','鄭松緣','蕭敬恆','賴竑愷']],
+    ['📋 教練團', ['翁鐸','楊長霖']] ] },
+  { title:'🔴 U18女子世界冰球錦標賽 第二級B組', color:'#e74c3c', groups:[
+    ['⛸ 選手', ['施樂佳','林珊如','謝舒宇','王芷妤','徐可芯','連曉晞','鍾勻瑨','陳韋潔','盧可婕','張宥心','鍾采婕','吳曉玥','王芮恩','陳品潔','林蔓妡','黃子庭','徐煜棠','蔡宛諭','陳維潔','曾婕琋']],
+    ['📋 教練團', ['黃仁宏','謝知辰','張維庭']],
+    ['🩺 運動防護員', ['廖韋筑']] ] },
+];
+function renderNational() {
+  const wrap = document.getElementById('ct-w');
+  if (wrap.innerHTML) return;
+  let html = `<div class="section-title">🏒 2027年 IIHF 世界冰球錦標賽代表隊名單</div>
+    <div style="color:#888;font-size:13px;margin-bottom:12px">經中華民國冰球協會115年第6次選訓委員會備查後公布</div>`;
+  CT_NATIONAL.forEach(t => {
+    html += `<div style="font-weight:bold;font-size:18px;color:${t.color};margin:14px 0 8px">${t.title}</div>`;
+    t.groups.forEach(([label, names]) => {
+      html += `<div style="background:#1a1a1a;border-left:4px solid ${t.color};border-radius:10px;padding:12px;margin-bottom:10px">
+        <div style="font-weight:bold;color:${t.color};margin-bottom:8px">${label} <span style="color:#666;font-size:14px;font-weight:normal">${names.length}人</span></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px">
+          ${names.map(n => `<div style="background:#222;border-radius:8px;padding:8px 10px;font-size:17px;color:#ddd">${n}</div>`).join('')}
+        </div></div>`;
+    });
+  });
+  html += `<div style="color:#888;font-size:14px;margin-top:8px">恭喜入選選手，感謝教練、家長及所有參與培訓的選手。一起為中華隊加油！🇹🇼</div>`;
+  wrap.innerHTML = html;
+}
+
+// ===== 2027 IIHF 中華台北賽程 =====
+const CT_IIHF2027 = [
+  { cat:'U18 女子', c:'#e74c3c', div:'二級B組（Division II Group B）', date:'1/11（一）– 1/17（日）', city:'🇮🇸 冰島・阿克雷里 Akureyri', opp:'待 IIHF 公布', note:'名單已公布' },
+  { cat:'U20 男子', c:'#3498db', div:'二級B組（Division II Group B）', date:'1/17（日）– 1/23（六）', city:'🇷🇸 塞爾維亞・貝爾格勒 Belgrade', opp:'澳洲（其餘待公布）', note:'名單已公布；上屆三級A冠軍晉級' },
+  { cat:'U18 男子', c:'#3498db', div:'三級A組（Division III Group A）', date:'3/1（一）– 3/7（日）', city:'🇧🇬 保加利亞・索菲亞 Sofia', opp:'待 IIHF 公布', note:'名單尚未公布' },
+  { cat:'成年男子', c:'#3498db', div:'三級A組（Division III Group A）', date:'4/25（日）– 5/1（六）⚠️ 日期待確認', city:'🇹🇼 台中（主辦）', opp:'A組：南非、泰國；B組：墨西哥、波赫、烏茲別克', note:'IIHF 頁面為 4/25–5/1，維基百科為 4/19–4/25；新賽制分兩組各3隊，晉級賽後決賽' },
+  { cat:'成年女子', c:'#e74c3c', div:'二級A組（Division II Group A）', date:'11/7（日）– 11/13（六）', city:'🇹🇼 台北（主辦）', opp:'澳洲、香港（其餘待公布）', note:'' },
+];
+function renderIihf2027() {
+  const wrap = document.getElementById('ct-i');
+  if (wrap.innerHTML) return;
+  let html = `<div class="section-title">🌏 2027 IIHF 世界冰球錦標賽・中華台北</div>
+    <div style="color:#888;font-size:13px;margin-bottom:12px">單場比賽時間待 IIHF 公布後補上。資料來源：IIHF 會員協會頁面、Ice Hockey Australia 公告、維基百科，日期以 IIHF 官網為準。</div>`;
+  CT_IIHF2027.forEach(e => {
+    html += `<div style="background:#1a1a1a;border-left:4px solid ${e.c};border-radius:10px;padding:12px;margin-bottom:10px">
+      <div style="font-weight:bold;font-size:18px;color:${e.c};margin-bottom:6px">${e.cat} <span style="color:#aaa;font-size:14px;font-weight:normal">${e.div}</span></div>
+      <div style="font-size:16px;color:#ddd;line-height:1.7">📅 ${e.date}<br>📍 ${e.city}<br>🆚 ${e.opp}<br>⏰ 單場時間：待公布${e.note?`<br><span style="color:#888;font-size:13px">${e.note}</span>`:''}</div>
+    </div>`;
+  });
+  wrap.innerHTML = html;
 }
 
 // ===== 2026 台韓國際交流賽 名單 =====
@@ -947,7 +1010,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1797103250, "at": "2026-12-13T03:20:50+08:00", "display": "12/13 03:20", "source": "render"};
+const BUILT = {"epoch": 1797176517, "at": "2026-12-13T23:41:57+08:00", "display": "12/13 23:41", "source": "render"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
