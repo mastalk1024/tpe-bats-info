@@ -87,6 +87,9 @@
   #stale-banner { display: none; background: #0a2a4a; border: 1px solid #3498db; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; color: #9cf; cursor: pointer; }
   #sync-settings { display: none; background: #1a1a1a; border: 1px solid #333; border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 13px; color: #ccc; line-height: 1.7; }
   #sync-settings a { color: #4af; }
+  .mv { display: inline-flex; gap: 4px; margin-left: 8px; vertical-align: middle; }
+  .mv i { font-style: normal; background: #fff3; border-radius: 6px; padding: 2px 8px; font-size: 14px; }
+  .reorder-on { outline: 1px dashed #888; }
   #sync-token { background: #111; color: #fff; border: 1px solid #333; border-radius: 10px; padding: 10px; font-size: 13px; width: 100%; margin: 8px 0; }
 </style>
 </head>
@@ -97,9 +100,10 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/14 02:52（Render）</span>
+  <span id="sync-info">最後同步：12/14 15:25（Render）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
+  <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
   <span id="sync-msg"></span>
 </div>
 
@@ -1010,7 +1014,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1797187947, "at": "2026-12-14T02:52:27+08:00", "display": "12/14 02:52", "source": "render"};
+const BUILT = {"epoch": 1797233109, "at": "2026-12-14T15:25:09+08:00", "display": "12/14 15:25", "source": "render"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
@@ -1066,6 +1070,53 @@ function eqRender() {
   document.getElementById('eq-t').textContent = '/ ' + total;
   document.getElementById('eq-bar').style.width = (total ? done / total * 100 : 0) + '%';
 }
+
+
+// ===== 自訂按鈕順序（第一層分頁 + 培訓隊第二層） =====
+const ORDER_KEY = 'tpe_bats_tab_order_v1';
+let reorderOn = false;
+function tabRows() { return [document.querySelector('.tabs'), document.querySelector('#tab-ct > div')].filter(Boolean); }
+function btnKey(b) { return b.id || b.getAttribute('onclick') || b.textContent.trim(); }
+function loadOrder() { try { return JSON.parse(localStorage.getItem(ORDER_KEY) || '{}'); } catch (e) { return {}; } }
+function saveOrder() {
+  const o = {};
+  tabRows().forEach((row, i) => { o[i] = [...row.querySelectorAll(':scope > button')].map(btnKey); });
+  try { localStorage.setItem(ORDER_KEY, JSON.stringify(o)); } catch (e) {}
+}
+function applyOrder() {
+  const o = loadOrder();
+  tabRows().forEach((row, i) => {
+    const keys = o[i]; if (!keys) return;
+    const btns = [...row.querySelectorAll(':scope > button')];
+    keys.forEach(k => { const b = btns.find(x => btnKey(x) === k); if (b) row.appendChild(b); });
+    btns.filter(b => !keys.includes(btnKey(b))).forEach(b => row.appendChild(b));
+  });
+}
+function moveBtn(b, dir) {
+  const row = b.parentElement;
+  if (dir < 0 && b.previousElementSibling) row.insertBefore(b, b.previousElementSibling);
+  if (dir > 0 && b.nextElementSibling) row.insertBefore(b.nextElementSibling, b);
+  saveOrder();
+}
+function toggleReorder() {
+  reorderOn = !reorderOn;
+  document.getElementById('reorder-btn').textContent = reorderOn ? '✅ 完成' : '↕ 調整順序';
+  tabRows().forEach(row => {
+    row.classList.toggle('reorder-on', reorderOn);
+    row.querySelectorAll(':scope > button').forEach(b => {
+      const old = b.querySelector('.mv'); if (old) old.remove();
+      if (!reorderOn) return;
+      const mv = document.createElement('span'); mv.className = 'mv';
+      [['◀', -1], ['▶', 1]].forEach(([t, d]) => {
+        const i = document.createElement('i'); i.textContent = t;
+        i.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); moveBtn(b, d); });
+        mv.appendChild(i);
+      });
+      b.appendChild(mv);
+    });
+  });
+}
+applyOrder();
 
 function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
 function setMsg(text) { document.getElementById('sync-msg').textContent = text || ''; }
