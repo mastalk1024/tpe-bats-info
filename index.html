@@ -100,7 +100,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/15 04:29（Render）</span>
+  <span id="sync-info">最後同步：12/15 23:46（Render）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
@@ -448,24 +448,71 @@ function renderNational() {
 }
 
 // ===== 2027 IIHF 中華台北賽程 =====
+const CT_IIHF_RULES = [
+  ['適用範圍', '2026–27 賽季起，頂級賽以下所有 6 隊制分級賽事，取消舊的單循環積分制，改為「兩小組（各3隊）＋交叉循環＋準決賽／保級戰」。'],
+  ['預賽（3場）', '6 隊依種子排名蛇形分成 A 組、B 組各 3 隊。預賽只打「另一組」的 3 隊，同組在預賽不交手。'],
+  ['升級', 'A 組前2名、B 組前2名晉級準決賽（A1 vs A2、B1 vs B2），勝隊進金牌戰；金牌戰勝者為唯一升級隊伍，晉升上一級別。'],
+  ['降級', 'A 組第3名與 B 組第3名進入降級輪，打兩戰制保級賽（正規勝3分、延長／點球勝2分、延長／點球敗1分、正規敗0分）。兩戰總積分高者保級、低者降級；積分相同時，第二戰直接進延長賽與點球大戰分勝負。'],
+];
 const CT_IIHF2027 = [
-  { cat:'U18 女子', c:'#e74c3c', div:'二級B組（Division II Group B）', date:'1/11（一）– 1/17（日）', city:'🇮🇸 冰島・阿克雷里 Akureyri', opp:'待 IIHF 公布', note:'名單已公布' },
-  { cat:'U20 男子', c:'#3498db', div:'二級B組（Division II Group B）', date:'1/17（日）– 1/23（六）', city:'🇷🇸 塞爾維亞・貝爾格勒 Belgrade', opp:'澳洲（其餘待公布）', note:'名單已公布；上屆三級A冠軍晉級' },
-  { cat:'U18 男子', c:'#3498db', div:'三級A組（Division III Group A）', date:'3/1（一）– 3/7（日）', city:'🇧🇬 保加利亞・索菲亞 Sofia', opp:'待 IIHF 公布', note:'名單尚未公布' },
-  { cat:'成年男子', c:'#3498db', div:'三級A組（Division III Group A）', date:'4/25（日）– 5/1（六）⚠️ 日期待確認', city:'🇹🇼 台中（主辦）', opp:'A組：南非、泰國；B組：墨西哥、波赫、烏茲別克', note:'IIHF 頁面為 4/25–5/1，維基百科為 4/19–4/25；新賽制分兩組各3隊，晉級賽後決賽' },
-  { cat:'成年女子', c:'#e74c3c', div:'二級A組（Division II Group A）', date:'11/7（日）– 11/13（六）', city:'🇹🇼 台北（主辦）', opp:'澳洲、香港（其餘待公布）', note:'' },
+  { cat:'U18 女子', link:'https://www.iihf.com/tournaments/2027/2027-iihf-ww18-iib', c:'#e74c3c', div:'二級B組（Division II Group B）', date:'1/11（一）– 1/17（日）', city:'🇮🇸 冰島・亞庫來利 Akureyri',
+    me:'B', A:['紐西蘭','墨西哥','比利時'], B:['冰島（地主）','中華台北','南非'],
+    opp:'預賽對手：A組 紐西蘭、墨西哥、比利時', sched:null,
+    bg:'2026年二級B組第5名，成功保級。',
+    view:'冰島（2026年銀牌）、比利時（2026年銅牌）是奪冠升級（目標二級A組）的熱門；墨西哥、紐西蘭與中華隊實力接近，對這兩隊的勝負決定能否搶進 B 組前二、避開保級戰。' },
+  { cat:'U20 男子', link:'https://www.iihf.com/tournaments/2027/2027-iihf-wm20-iib', c:'#3498db', div:'二級B組（Division II Group B）', date:'1/17（日）– 1/23（六）', city:'🇷🇸 塞爾維亞・貝爾格勒 Belgrade（Pionir Ice Rink）',
+    me:'B', A:['西班牙','塞爾維亞（地主）','紐西蘭'], B:['澳洲','以色列','中華台北'],
+    opp:'預賽對手：A組 西班牙、塞爾維亞、紐西蘭',
+    sched:['1/17（日）23:00｜預賽1　中華台北 vs 西班牙｜當地 1/17 16:00','1/19（二）02:30｜預賽2　塞爾維亞 vs 中華台北｜當地 1/18 19:30','1/20（三）19:30｜預賽3　紐西蘭 vs 中華台北｜當地 1/20 12:30'],
+    schedKo:['1/22（五）19:30｜保級賽第1戰　A組第3 vs B組第3｜當地 1/22 12:30','1/22（五）23:00｜準決賽1　A1 vs A2 或 B1 vs B2｜當地 1/22 16:00','1/23（六）02:30｜準決賽2　A1 vs A2 或 B1 vs B2｜當地 1/22 19:30','1/23（六）19:30｜保級賽第2戰　A組第3 vs B組第3（兩戰總積分決定降級）｜當地 1/23 12:30','1/23（六）23:00｜銅牌戰　準決賽敗隊 vs 敗隊｜當地 1/23 16:00','1/24（日）02:30｜金牌戰（升級戰）　準決賽勝隊 vs 勝隊，勝者升級至二級A組｜當地 1/23 19:30'],
+    schedNote:'以上為台灣時間（UTC+8）；貝爾格勒為 UTC+1，台灣時間 = 當地 +7 小時。晉級賽與保級賽視預賽排名而定。',
+    bg:'2026年三級A組 5戰全勝奪冠（15-0 勝波赫、9-5 勝保加利亞、5-4 點球勝比利時），升級重返二級B組。',
+    view:'頭號強敵是從二級A組降下來的西班牙與地主塞爾維亞（金牌升級熱門，目標二級A組）。中華隊是新升級球隊，同組直接競爭對手為澳洲、以色列；第三戰對紐西蘭是搶分關鍵，要壓過澳洲或以色列以避開墊底保級戰（降級回三級A組）。' },
+  { cat:'U18 男子', link:'https://www.iihf.com/tournaments/2027/2027-iihf-wm18-iiia', c:'#3498db', div:'三級A組（Division III Group A）', date:'3/1（一）– 3/7（日）', city:'🇧🇬 保加利亞・索非亞 Sofia',
+    me:'B', A:['烏茲別克','以色列','土耳其'], B:['中華台北','香港','保加利亞（地主）'],
+    opp:'預賽對手：A組 烏茲別克、以色列、土耳其', sched:null,
+    bg:'2026年二級B組 1勝4負墊底（第6名；曾以 5-2 擊敗荷蘭），降級至三級A組。',
+    view:'烏茲別克剛從三級B組升上來（2026年5戰全勝、進37球），是爭金牌、重返二級B組的最大假想敵。以色列、土耳其身體對抗強；同組香港（2026年三級A組亞軍）與地主保加利亞是準決賽階段的直接對手。目標重返二級B組，若落入 B 組第3名需打保級戰，敗者降至三級B組。' },
+  { cat:'成年男子', link:'https://www.iihf.com/tournaments/2027/2027-iihf-wm-iiia', c:'#3498db', div:'三級A組（Division III Group A）', date:'4/19（一）– 4/25（日）', city:'🇹🇼 台灣・台中（主辦，主場作戰）',
+    me:'A', A:['中華台北（地主）','南非','泰國'], B:['墨西哥','波士尼亞與赫塞哥維納','烏茲別克'],
+    opp:'預賽對手：B組 墨西哥、波士尼亞與赫塞哥維納、烏茲別克', sched:null,
+    bg:'2026年二級B組 1勝4負墊底（第6名；5-1 勝吉爾吉斯，5-6 惜敗冰島、4-6 輸保加利亞），降級至三級A組。分組依2026完賽種子序蛇形預測（1中華台北、2墨西哥、3波赫、4南非、5泰國、6烏茲別克）。',
+    view:'烏茲別克雖是第6種子（2026年三級B組冠軍升級），但主力具高強度聯賽背景，是爭金牌、重返二級B組的最大威脅；墨西哥（2026年三級A組亞軍）球風硬朗，預賽交手是搶下分組前二的關鍵。主場目標重返二級B組；若落入分組第3名，需與另一組墊底（預期泰國或南非）打兩戰制保級賽，敗者降至三級B組。日期以 IIHF 官網為準（部分資料曾標 4/25–5/1）。' },
+  { cat:'成年女子', link:'https://www.iihf.com/tournaments/2027/2027-iihf-ww-iia', c:'#e74c3c', div:'二級A組（Division II Group A）', date:'11/7（日）– 11/13（六）', city:'🇹🇼 台灣・台北（主辦，主場作戰）',
+    me:'B', A:['西班牙','澳洲','北韓'], B:['斯洛維尼亞','中華台北（地主）','香港'],
+    opp:'預賽對手：A組 西班牙、澳洲、北韓', sched:null,
+    bg:'2026年二級A組銅牌（第3名，僅次於升級的波蘭與亞軍斯洛維尼亞），穩健保級。分組依2026完賽種子序預測（1西班牙、2斯洛維尼亞、3中華台北、4澳洲、5北韓、6香港）。2027年起女子成人級別賽事統一移至11月舉行。',
+    view:'西班牙（2026年從一級B組降下來）是爭金牌升級（目標一級B組）的最強勁敵；斯洛維尼亞（2026年銀牌）是 B 組直接對手，兩隊可能在準決賽（B1 vs B2）對決。澳洲、北韓實力接近中華隊，香港剛從二級B組奪冠升級；預賽對澳洲、北韓的戰果決定能否穩居 B 組前二，避開第3名的保級戰（降級至二級B組）。' },
 ];
 function renderIihf2027() {
   const wrap = document.getElementById('ct-i');
   if (wrap.innerHTML) return;
   let html = `<div class="section-title">🌏 2027 IIHF 世界冰球錦標賽・中華台北</div>
-    <div style="color:#888;font-size:13px;margin-bottom:12px">單場比賽時間待 IIHF 公布後補上。資料來源：IIHF 會員協會頁面、Ice Hockey Australia 公告、維基百科，日期以 IIHF 官網為準。</div>`;
+    <div style="background:#1a1a1a;border:1px solid #3a3a3a;border-radius:10px;padding:12px;margin-bottom:14px">
+      <div style="font-weight:bold;font-size:17px;color:#f0d070;margin-bottom:8px">📖 2027 全新賽制與升降級規則</div>
+      ${CT_IIHF_RULES.map(([t,d]) => `<div style="font-size:15px;color:#ddd;line-height:1.7;margin-bottom:6px"><b style="color:#5ab3e8">${t}</b>　${d}</div>`).join('')}
+    </div>
+    <div style="color:#888;font-size:13px;margin-bottom:12px">單場時間未列者待 IIHF 公布後補上。資料整理自 IIHF、Ice Hockey Australia 公告與維基百科，以 IIHF 官網為準。</div>`;
+  const grp = (label, arr, mine) => `<div style="flex:1;min-width:130px"><div style="color:${mine?'#f0d070':'#888'};font-size:13px;margin-bottom:2px">${label}${mine?'（中華隊所在組）':''}</div><div style="font-size:15px;color:#ddd">${arr.map(n => n.includes('中華台北')?`<b style="color:#f0d070">${n}</b>`:n).join('、')}</div></div>`;
   CT_IIHF2027.forEach(e => {
-    html += `<div style="background:#1a1a1a;border-left:4px solid ${e.c};border-radius:10px;padding:12px;margin-bottom:10px">
+    html += `<div style="background:#1a1a1a;border-left:4px solid ${e.c};border-radius:10px;padding:12px;margin-bottom:12px">
       <div style="font-weight:bold;font-size:18px;color:${e.c};margin-bottom:6px">${e.cat} <span style="color:#aaa;font-size:14px;font-weight:normal">${e.div}</span></div>
-      <div style="font-size:16px;color:#ddd;line-height:1.7">📅 ${e.date}<br>📍 ${e.city}<br>🆚 ${e.opp}<br>⏰ 單場時間：待公布${e.note?`<br><span style="color:#888;font-size:13px">${e.note}</span>`:''}</div>
+      <div style="font-size:16px;color:#ddd;line-height:1.7">📅 ${e.date}<br>📍 ${e.city}</div>
+      ${e.A ? `<div style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0">${grp('A組', e.A, e.me==='A')}${grp('B組', e.B, e.me==='B')}</div>` : ''}
+      <div style="font-size:16px;color:#ddd;line-height:1.7">🆚 ${e.opp}</div>
+      ${e.sched ? `<div style="background:#222;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:15px;color:#ddd;line-height:1.8"><b style="color:#5ab3e8">預賽</b><br>${e.sched.map(x => x.replace('｜當地', '<br><span style="color:#888;font-size:13px">當地').replace(/$/, '</span>')).join('<br>')}${e.schedKo ? `<details style="margin-top:8px"><summary style="cursor:pointer;color:#5ab3e8;font-weight:bold">晉級賽／保級賽（視排名）</summary><div style="margin-top:6px">${e.schedKo.map(x => x.replace('｜當地', '<br><span style="color:#888;font-size:13px">當地').replace(/$/, '</span>')).join('<br>')}</div></details>` : ''}<div style="color:#888;font-size:12px;margin-top:6px">${e.schedNote||''}</div></div>` : `<div style="color:#888;font-size:14px;margin-top:4px">⏰ 單場時間：待公布</div>`}
+      ${e.link ? `<a href="${e.link}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;background:#0d1f35;color:#5ab3e8;border-radius:8px;padding:6px 12px;font-size:14px;text-decoration:none">🔗 IIHF 官網賽程與直播入口</a>` : ''}
+      ${e.bg ? `<div style="font-size:14px;color:#aaa;line-height:1.7;margin-top:8px"><b style="color:#5ab3e8">背景</b>　${e.bg}</div>` : ''}
+      ${e.view ? `<div style="font-size:14px;color:#aaa;line-height:1.7;margin-top:4px"><b style="color:#5ab3e8">看點</b>　${e.view}</div>` : ''}
     </div>`;
   });
+  html += `<div style="background:#1a1a1a;border:1px solid #3a3a3a;border-radius:10px;padding:12px;margin-bottom:12px">
+    <div style="font-weight:bold;font-size:16px;color:#f0d070;margin-bottom:8px">📺 轉播與直播</div>
+    <div style="display:flex;flex-direction:column;gap:6px;font-size:15px">
+      <a href="https://iihf.tv/" target="_blank" rel="noopener" style="color:#5ab3e8">IIHF.tv 官方串流（Live 與重播；需免費註冊，實際依地區授權公告為準）</a>
+      <a href="https://www.youtube.com/@IIHFWorlds" target="_blank" rel="noopener" style="color:#5ab3e8">IIHF 官方 YouTube（精華與部分免費直播）</a>
+      <a href="https://www.facebook.com/CTIHF" target="_blank" rel="noopener" style="color:#5ab3e8">中華民國冰球協會 CTIHF 臉書（4月台中、11月台北主場賽事中文轉播與售票資訊）</a>
+    </div></div>`;
   wrap.innerHTML = html;
 }
 
@@ -1014,7 +1061,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1797280180, "at": "2026-12-15T04:29:40+08:00", "display": "12/15 04:29", "source": "render"};
+const BUILT = {"epoch": 1797349589, "at": "2026-12-15T23:46:29+08:00", "display": "12/15 23:46", "source": "render"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
