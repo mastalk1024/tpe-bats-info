@@ -100,7 +100,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/23 19:13（Render）</span>
+  <span id="sync-info">最後同步：12/24 18:55（Render）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
@@ -135,7 +135,8 @@
     <button id="ct-btn-s" onclick="ctSwitch('s')" class="btn gray" style="flex:1;margin:0;min-width:80px">📅 比賽賽程</button>
     <button id="ct-btn-g" onclick="ctSwitch('g')" class="btn gray" style="flex:1;margin:0;min-width:80px">🔠 訓練分組</button>
     <button id="ct-btn-r" onclick="ctSwitch('r')" class="btn gray" style="flex:1;margin:0;min-width:80px">👥 球員名單</button>
-    <button id="ct-btn-k" onclick="ctSwitch('k')" class="btn gray" style="flex:1;margin:0;min-width:80px">🇰🇷 台韓交流賽</button>
+    <button id="ct-btn-k" onclick="ctSwitch('k')" class="btn gray" style="flex:1;margin:0;min-width:80px;display:none">🇰🇷 台韓交流賽</button>
+    <span id="ct-more" onclick="ctToggleK()" class="btn gray" title="顯示／隱藏 台韓交流賽" style="flex:0 0 auto;margin:0;min-width:0;padding:0 16px;display:flex;align-items:center;justify-content:center;cursor:pointer">⋯</span>
   </div>
   <div id="ct-w" style="display:none"></div>
   <div id="ct-i" style="display:none"></div>
@@ -368,14 +369,27 @@ const CT_SCHEDULE = [
       {g:7,time:'17:00-19:00',home:'男U18 泰國',away:'男U18 中華台北'},
       {g:9,time:'21:30-23:30',home:'女U18 泰國',away:'女U18 中華台北'},
     ]},
-    { date:'12/30', day:'三', md:'1230', loc:'🇭🇰 元旦杯（香港）U18・暫定賽程・香港=台灣時間', games:[
+    { date:'12/30', day:'三', md:'1230', loc:'🇭🇰 元旦杯（香港）U18・暫定賽程・香港=台灣時間', postponed:'⚠️ 代表隊 12/27–12/31 赴港移地訓練，台北聯賽暫停（G1 中華藍 vs 中華白、G2 中華黑 vs 中華紅）；同組合於 1/27 同時段舉行', games:[
       {g:10,time:'10:00-12:00',home:'女U18 第2名',away:'女U18 第3名',localTime:'元旦杯季軍賽・待排名'},
       {g:11,time:'13:00-15:00',home:'男U18 第3名',away:'男U18 第4名',localTime:'元旦杯・待排名'},
       {g:12,time:'16:00-18:00',home:'男U18 第2名',away:'男U18 第1名',localTime:'元旦杯決賽・待排名'},
       {g:13,time:'19:00-21:00',home:'女U18 G10勝者',away:'女U18 第1名',localTime:'元旦杯決賽・待排名'},
-
-      {g:1,fitness:'20:30-21:15',fitnessTeams:'中華藍+中華白',time:'21:30-22:45',home:'中華藍',away:'中華白'},
-      {g:2,fitness:'22:00-22:45',fitnessTeams:'中華黑+中華紅',time:'23:00-00:15',home:'中華黑',away:'中華紅'},
+    ]},
+  ]},
+  { month:'1月', year:2027, days:[
+    { date:'1/6',  day:'三', md:'0106', games:[
+      {g:1,time:'23:00-00:15',home:'中華白',away:'中華黑'},
+    ]},
+    { date:'1/25', day:'一', md:'0125', games:[
+      {g:1,time:'23:00-00:15',home:'中華藍',away:'中華紅'},
+    ]},
+    { date:'1/27', day:'三', md:'0127', games:[
+      {g:1,time:'21:30-22:45',home:'中華藍',away:'中華白'},
+      {g:2,time:'23:00-00:15',home:'中華黑',away:'中華紅'},
+    ]},
+    { date:'1/29', day:'五', md:'0129', games:[
+      {g:1,time:'21:30-22:45',home:'中華藍',away:'中華黑'},
+      {g:2,time:'23:00-00:15',home:'中華白',away:'中華紅'},
     ]},
   ]},
 ];
@@ -387,6 +401,14 @@ const CT_ROSTER = {
   'U18男子':{前鋒:['林子暘','梅拓允','賴竑愷','林冠群','王冠堯','林靖堯','楊子毅','葉鎧睿','蔡承元','郭駿業','陳柏澔','廖品翔','蔣承澔','鄭松緣','陳守羿','陳律桓','劉承桓','紀凱元','葉鎧齊','賴楷宸','陳以樂','侯辰翰','卓慈駿','卓立夏','徐顥文','游宥霖','羅祐翔','李坤鴻','魏道綸','李立宸','哈勇・拉娃','蔡昱蘅','何翔熙(旅外)','林恩旭(旅外)','顏呈翰(旅外)','簡亦璿(旅外)','葉劉浩(旅外)'],後衛:['曹崴紘','杜炎','蔡承叡','陳冠捷','劉睿然','邱翊翔','黃祈驊','宋沅澔','支紹權','蕭辰昀','賴柏愷','何昕遠','張守博(旅外)','王耀陞(旅外)','洪以恆(旅外)','李曜宇(旅外)'],守門:['吳承晅','張祐綸','林宥丞','董至桀','邱顯程','陳浩喆','江國睿(旅外)','陳俐龍(旅外)']},
   'U18女子':{球員:['梁羽彤','曾婕琋','林珊如','謝舒宇','徐煜棠','徐可芯','連曉晞','鍾勻瑨','陳維潔','陳韋潔','盧可婕','童毓晴','鍾采婕','吳曉玥','王芮恩','王芷妤','施樂佳','張宥心','吳曉珃','卓芷宣','廖又靚','曾千謙','黃子庭(旅外)','王品予(旅外)','胡岱芬(旅外)','蔡宛諭(旅外)'],守門:['林蔓妡','陳品潔','賴渝宸','陳紫彤','葉珈妤']},
 };
+
+function ctToggleK() {
+  const b = document.getElementById('ct-btn-k');
+  const hidden = b.style.display === 'none';
+  b.style.display = hidden ? '' : 'none';
+  document.getElementById('ct-more').textContent = hidden ? '✕' : '⋯';
+  if (hidden) ctSwitch('k'); else ctSwitch('t');
+}
 
 function ctSwitch(tab) {
   document.getElementById('ct-s').style.display = tab==='s'?'block':'none';
@@ -675,9 +697,10 @@ function ctGroupSearch(q) {
 
 function renderSchedule() {
   const now = new Date();
-  const todayMd = String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+  // 排序鍵含年份（月份區塊可設 year，未設為 2026），跨年場次才不會被當成已結束
+  const todayMd = String(now.getFullYear()) + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
   const allSchedDays = [];
-  CT_SCHEDULE.forEach(m => m.days.forEach(d => allSchedDays.push({...d, month:m.month})));
+  CT_SCHEDULE.forEach(m => m.days.forEach(d => allSchedDays.push({...d, month:m.month, md: String(m.year||2026) + d.md})));
   const schedUpcoming = allSchedDays.filter(d => d.md >= todayMd).sort((a,b) => a.md.localeCompare(b.md));
   const schedPast = allSchedDays.filter(d => d.md < todayMd).sort((a,b) => a.md.localeCompare(b.md));
   const schedOrdered = [...schedUpcoming, ...(schedPast.length ? [{_sep:true}] : []), ...schedPast];
@@ -909,17 +932,19 @@ const TRAIN_GC = {
 
 function renderTraining() {
   const now = new Date();
-  const todayMd = String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+  // 排序鍵含年份（月份區塊可設 year，未設為 2026），跨年場次才不會被當成已結束
+  const todayMd = String(now.getFullYear()) + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
 
   // 合併訓練日 + 比賽日，依日期排序
   const allDays = [];
-  CT_TRAINING.forEach(m => m.days.forEach(d => allDays.push({...d, type:'train', month:m.month})));
+  CT_TRAINING.forEach(m => m.days.forEach(d => allDays.push({...d, type:'train', month:m.month, md: String(m.year||2026) + d.md})));
   // 同一天同時有訓練日和比賽日（例如韓國友誼賽）：合併成一張卡，依開始時間排列
   CT_SCHEDULE.forEach(m => m.days.forEach(d => {
     if (!d.games.length) return;
-    const t = allDays.find(x => x.type === 'train' && x.md === d.md);
+    const key = String(m.year||2026) + d.md;
+    const t = allDays.find(x => x.type === 'train' && x.md === key);
     if (t) { t.mergedGames = d.games; t.loc = d.loc; t.tag = d.tag; return; }
-    allDays.push({...d, type:'match', month:m.month});
+    allDays.push({...d, type:'match', month:m.month, md: key});
   }));
   // 開始時間（凌晨 0–5 點視為隔天，排在最後）
   const _startMin = s => { const m = String(s||'').match(/(\d{1,2}):(\d{2})/); if (!m) return 9999; let h = +m[1]; if (h < 6) h += 24; return h*60 + +m[2]; };
@@ -1061,7 +1086,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1798024424, "at": "2026-12-23T19:13:44+08:00", "display": "12/23 19:13", "source": "render"};
+const BUILT = {"epoch": 1798109726, "at": "2026-12-24T18:55:26+08:00", "display": "12/24 18:55", "source": "render"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
