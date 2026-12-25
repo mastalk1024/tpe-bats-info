@@ -110,6 +110,14 @@
   .br-f { background:#222; color:#ccc; border:1px solid #444; border-radius:16px; padding:5px 12px; font-size:13px; cursor:pointer; }
   .br-f.on { background:#ff0000; border-color:#ff0000; color:#fff; }
   .br-dm img { width:100%; border-radius:8px; margin-top:8px; }
+  .br-f.cat { border-color:var(--cc); color:var(--cc); }
+  .br-f.cat.on { background:var(--cc); border-color:var(--cc); color:#fff; }
+  .br-chip.cat { background:var(--cc); color:#fff; font-weight:bold; }
+  .br-stg { border-radius:5px; padding:1px 8px; font-size:12px; font-weight:bold; }
+  .br-stg.champ { background:linear-gradient(90deg,#f7d34a,#e0a800); color:#3a2a00; }
+  .br-stg.final { background:#e0245e; color:#fff; }
+  .br-stg.semi { background:#ff7a1a; color:#fff; }
+  .br-stg.third { background:#b0703a; color:#fff; }
 </style>
 
 <script src="bats_games.js"></script>
@@ -122,6 +130,26 @@ const BR_ICON = { '蝙蝠': '🦇', '帕克鹿': '🦌' };
 const brDmOpen = {};
 let brPastOpen = false;
 const BR_WD = '日一二三四五六';
+// 歲組顏色：上方組別按鈕與每場時間後的組別標籤用同一個顏色
+const BR_CAT_COLOR = { '小中': '#27ae60', '小高': '#2f80ed', '國中': '#9b59b6', '公開': '#16a085' };
+const BR_CAT_EXTRA = ['#d35400', '#c0392b', '#8e44ad', '#2c3e50'];
+function brCatColor(c) {
+  for (const k in BR_CAT_COLOR) if (c.startsWith(k)) return BR_CAT_COLOR[k];
+  let h = 0; for (const ch of c) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return BR_CAT_EXTRA[h % BR_CAT_EXTRA.length];
+}
+// 決賽、四強、季軍、冠軍戰用特殊顏色
+function brStageCls(s) {
+  if (/冠軍|冠亞|1\.2名/.test(s)) return 'champ';
+  if (/季軍|3\.4名/.test(s)) return 'third';
+  if (/四強/.test(s)) return 'semi';
+  if (/^決賽$|總決賽/.test(s)) return 'final';
+  return '';
+}
+function brStage(s) {
+  const c = brStageCls(s);
+  return c ? `<span class="br-stg ${c}">${c === 'champ' ? '🏆 ' : ''}${brEsc(s)}</span>` : `<span>${brEsc(s)}</span>`;
+}
 function brCatOf(div) { for (const k of ['小中','小高','國中']) if (div.startsWith(k)) return k; return div; }
 function brKey(ev, date, n) { return ev.refScope === 'day' ? date + '#' + n : String(n); }
 function brIndex(ev) {
@@ -181,7 +209,7 @@ function brRender() {
   ev.days.forEach(d => d.games.forEach(g => { const c = brCatOf(g[3]); if (!cats.includes(c)) cats.push(c); }));
   if (!['全部', ...cats].includes(brCatSel)) brCatSel = '全部';
   document.getElementById('br-cat').innerHTML = ['全部', ...cats].map(c =>
-    `<button class="br-f ${c === brCatSel ? 'on' : ''}" onclick="brSetCat('${c}')">${brEsc(c)}</button>`).join('');
+    `<button class="br-f ${c === '全部' ? '' : 'cat'} ${c === brCatSel ? 'on' : ''}" ${c === '全部' ? '' : `style="--cc:${brCatColor(c)}"`} onclick="brSetCat('${c}')">${brEsc(c)}</button>`).join('');
   const teams = ev.teams || ['蝙蝠'];
   if (brTeam && !teams.includes(brTeam)) brTeam = '';
   document.getElementById('br-team').innerHTML = [['', '全部隊伍'], ...teams.map(t => [t, (BR_ICON[t] || '') + ' 只看' + t])].map(([t, lab]) =>
@@ -216,7 +244,7 @@ function brRender() {
         : `<div class="br-tm ${s} tbd">${brEsc(x.label || '待定')}<small>待定</small></div>`;
       const sc = o.sc ? `<div class="br-sc">${brEsc(o.sc)}${o.note ? `<div style="font-size:11px;color:#f0c040">${brEsc(o.note)}</div>` : ''}</div>` : '<div class="br-sc none">vs</div>';
       out += `<div class="br-g ${bats ? 'bats' : pk && brTeam === '帕克鹿' ? 'pk' : ''}">
-        <div class="br-top"><span>#${g[0]}</span><b style="color:#fff">${g[1]}–${g[2]}</b><span class="br-chip">${brEsc(g[3])}</span><span>${brEsc(g[4])}</span>${o.yt ? brYt(o.yt, d.date, g[1], g[2]) : ''}</div>
+        <div class="br-top"><span>#${g[0]}</span><b style="color:#fff">${g[1]}–${g[2]}</b><span class="br-chip cat" style="--cc:${brCatColor(brCatOf(g[3]))}">${brEsc(g[3])}</span>${brStage(g[4])}${o.yt ? brYt(o.yt, d.date, g[1], g[2]) : ''}</div>
         <div class="br-m">${tm(h, 'h')}${sc}${tm(a, 'a')}</div></div>`;
     });
     if (d.dm) out += `<div class="br-dm"><button class="btn gray btn-sm" onclick="brToggleDm('${k}')">📄 ${brDmOpen[k] ? '收起' : '看'} DM 原圖</button>${brDmOpen[k] ? `<a href="${d.dm}" target="_blank" rel="noopener"><img src="${d.dm}" alt="DM"></a>` : ''}</div>`;
