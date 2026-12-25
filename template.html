@@ -102,6 +102,10 @@
   .br-sc { font-size:20px; font-weight:bold; color:#fff; min-width:56px; text-align:center; }
   .br-sc.none { color:#555; font-size:14px; }
   .br-yt { color:#f55; font-size:13px; text-decoration:none; margin-left:auto; }
+  .br-yt.live { color:#2ecc71; font-weight:bold; }
+  .br-yt.done { color:#888; }
+  .br-dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#2ecc71; margin-right:5px; vertical-align:middle; animation:brBlink 1s infinite; }
+  @keyframes brBlink { 0%,100% { opacity:1; } 50% { opacity:.15; } }
   .br-f { background:#222; color:#ccc; border:1px solid #444; border-radius:16px; padding:5px 12px; font-size:13px; cursor:pointer; }
   .br-f.on { background:#ff0000; border-color:#ff0000; color:#fff; }
   .br-dm img { width:100%; border-radius:8px; margin-top:8px; }
@@ -148,6 +152,16 @@ function brSide(ev, idx, date, g, side, depth) {
   }
   return { label, team };
 }
+// 直播狀態依賽程時間判斷：開賽前＝▶ 直播、開賽到結束後 15 分鐘＝綠點閃爍「直播中」、之後＝已結束（連結可看重播）
+function brYt(id, date, st, en) {
+  const now = Date.now(), s = new Date(date + 'T' + st + ':00+08:00').getTime();
+  let e = new Date(date + 'T' + en + ':00+08:00').getTime(); if (e < s) e += 86400000;
+  const url = `https://www.youtube.com/watch?v=${id}`;
+  if (now >= s && now <= e + 15 * 60000) return `<a class="br-yt live" href="${url}" target="_blank" rel="noopener"><span class="br-dot"></span>直播中</a>`;
+  if (now > e + 15 * 60000) return `<a class="br-yt done" href="${url}" target="_blank" rel="noopener">⏹ 已結束・看重播</a>`;
+  return `<a class="br-yt" href="${url}" target="_blank" rel="noopener">▶ 直播</a>`;
+}
+setInterval(() => { const p = document.getElementById('tab-br'); if (p && p.classList.contains('active')) brRender(); }, 60000);
 function brIsBats(t) { return /蝙蝠/.test(t || ''); }
 function brSetBats(v) { brBatsOnly = v; localStorage.setItem('br_bats', v ? '1' : '0'); brRender(); }
 function brSetEv(id) { brEvId = id; brCatSel = '全部'; brPastOpen = false; localStorage.setItem('br_ev', id); brRender(); }
@@ -196,7 +210,7 @@ function brRender() {
         : `<div class="br-tm ${s} tbd">${brEsc(x.label || '待定')}<small>待定</small></div>`;
       const sc = o.sc ? `<div class="br-sc">${brEsc(o.sc)}${o.note ? `<div style="font-size:11px;color:#f0c040">${brEsc(o.note)}</div>` : ''}</div>` : '<div class="br-sc none">vs</div>';
       out += `<div class="br-g ${bats ? 'bats' : ''}">
-        <div class="br-top"><span>#${g[0]}</span><b style="color:#fff">${g[1]}–${g[2]}</b><span class="br-chip">${brEsc(g[3])}</span><span>${brEsc(g[4])}</span>${o.yt ? `<a class="br-yt" href="https://www.youtube.com/watch?v=${o.yt}" target="_blank" rel="noopener">▶ 直播</a>` : ''}</div>
+        <div class="br-top"><span>#${g[0]}</span><b style="color:#fff">${g[1]}–${g[2]}</b><span class="br-chip">${brEsc(g[3])}</span><span>${brEsc(g[4])}</span>${o.yt ? brYt(o.yt, d.date, g[1], g[2]) : ''}</div>
         <div class="br-m">${tm(h, 'h')}${sc}${tm(a, 'a')}</div></div>`;
     });
     if (d.dm) out += `<div class="br-dm"><button class="btn gray btn-sm" onclick="brToggleDm('${k}')">📄 ${brDmOpen[k] ? '收起' : '看'} DM 原圖</button>${brDmOpen[k] ? `<a href="${d.dm}" target="_blank" rel="noopener"><img src="${d.dm}" alt="DM"></a>` : ''}</div>`;
