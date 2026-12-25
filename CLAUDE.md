@@ -6,6 +6,7 @@
 - 比分、晉級、新增賽程都只改 `bats_games.js`，**不要改 `index.html`、`template.html`**（`index.html` 由每日 GitHub Action 從 template 重建）。
 - 改完 `node -e "require('vm').runInNewContext(require('fs').readFileSync('bats_games.js','utf8')+';BR_EVENTS.length')"` 確認語法沒壞，再 commit、push 到 main。
 - 使用者已同意：報比分／給 DM 後直接改並推上，不用再問。
+- **網頁只讀 main 分支**。雲端環境若只能推到 `claude/...` 分支，推完要開 PR 並合併進 main（使用者已同意直接合併）；無法合併就明確告訴使用者「要按 Merge 網頁才會更新」。
 
 ## 資料格式
 每場：`[場次, 開始, 結束, 組別, 階段, 主隊, 客隊, {選填}]`
