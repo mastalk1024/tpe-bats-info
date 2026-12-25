@@ -100,7 +100,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/24 19:12（Render）</span>
+  <span id="sync-info">最後同步：12/25 08:50（Render）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
@@ -380,6 +380,7 @@ const CT_SCHEDULE = [
     { date:'1/6',  day:'三', md:'0106', games:[
       {g:1,time:'23:00-00:15',home:'中華白',away:'中華黑'},
     ]},
+    { date:'1/8–1/24', day:'五～日', md:'0108', postponed:'⏸ 聯賽暫停・中華隊出賽 IIHF 世錦賽：U18 女子（冰島）1/11–1/17、U20 男子（塞爾維亞）1/17–1/23', games:[]},
     { date:'1/25', day:'一', md:'0125', games:[
       {g:1,time:'23:00-00:15',home:'中華藍',away:'中華紅'},
     ]},
@@ -391,6 +392,98 @@ const CT_SCHEDULE = [
       {g:1,time:'21:30-22:45',home:'中華藍',away:'中華黑'},
       {g:2,time:'23:00-00:15',home:'中華白',away:'中華紅'},
     ]},
+  ]},
+  { month:'2月', year:2027, days:[
+    { date:'2/1',  day:'一', md:'0201', games:[
+      {g:1,time:'23:00-00:15',home:'中華白',away:'中華黑'},
+    ]},
+    { date:'2/3',  day:'三', md:'0203', games:[
+      {g:1,time:'21:30-22:45',home:'中華藍',away:'中華白'},
+      {g:2,time:'23:00-00:15',home:'中華黑',away:'中華紅'},
+    ]},
+    { date:'2/10', day:'三', md:'0210', games:[
+      {g:1,time:'21:30-22:45',home:'中華藍',away:'中華紅'},
+      {g:2,time:'23:00-00:15',home:'中華白',away:'中華黑'},
+    ]},
+    { date:'2/12', day:'五', md:'0212', games:[
+      {g:1,time:'21:30-22:45',home:'中華黑',away:'中華紅'},
+      {g:2,time:'23:00-00:15',home:'中華藍',away:'中華白'},
+    ]},
+    { date:'2/15', day:'一', md:'0215', games:[
+      {g:1,time:'23:00-00:15',home:'中華藍',away:'中華紅'},
+    ]},
+    { date:'2/17', day:'三', md:'0217', games:[
+      {g:1,time:'21:30-22:45',home:'中華白',away:'中華紅'},
+      {g:2,time:'23:00-00:15',home:'中華藍',away:'中華黑'},
+    ]},
+    { date:'2/19', day:'五', md:'0219', games:[
+      {g:1,time:'23:00-00:15',home:'中華白',away:'中華黑'},
+    ]},
+    { date:'2/22', day:'一', md:'0222', games:[
+      {g:1,time:'23:00-00:15',home:'中華白',away:'中華紅'},
+    ]},
+    { date:'2/24', day:'三', md:'0224', games:[
+      {g:1,time:'21:30-22:45',home:'中華黑',away:'中華紅'},
+      {g:2,time:'23:00-00:15',home:'中華藍',away:'中華白'},
+    ]},
+    { date:'2/26', day:'五', md:'0226', games:[
+      {g:1,time:'23:00-00:15',home:'中華藍',away:'中華紅'},
+    ]},
+  ]},
+  { month:'3月', year:2027, days:[
+    { date:'3/1–3/7', day:'一～日', md:'0301', loc:'🌏 IIHF 世錦賽 U18 男子・保加利亞', games:[]},
+    { date:'3/12', day:'五', md:'0312', games:[
+      {g:1,time:'23:00-00:15',home:'中華藍',away:'中華白'},
+    ]},
+    { date:'3/15', day:'一', md:'0315', games:[
+      {g:1,time:'21:30-22:45',home:'中華藍',away:'中華黑'},
+      {g:2,time:'23:00-00:15',home:'中華白',away:'中華紅'},
+    ]},
+    { date:'3/17', day:'三', md:'0317', games:[
+      {g:1,time:'21:30-22:45',home:'中華藍',away:'中華紅'},
+      {g:2,time:'23:00-00:15',home:'中華白',away:'中華黑'},
+    ]},
+    { date:'3/22', day:'一', md:'0322', games:[
+      {g:1,time:'21:30-22:45',home:'中華藍',away:'中華白'},
+      {g:2,time:'23:00-00:15',home:'中華黑',away:'中華紅'},
+    ]},
+    { date:'3/24', day:'三', md:'0324', games:[
+      {g:1,time:'21:30-22:45',home:'中華白',away:'中華紅'},
+      {g:2,time:'23:00-00:15',home:'中華藍',away:'中華黑'},
+    ]},
+    { date:'3/26', day:'五', md:'0326', games:[
+      {g:1,time:'23:00-00:15',home:'中華黑',away:'中華紅'},
+    ]},
+    { date:'3/29', day:'一', md:'0329', games:[
+      {g:1,time:'21:30-22:45',home:'中華白',away:'中華黑'},
+      {g:2,time:'23:00-00:15',home:'中華藍',away:'中華紅'},
+    ]},
+    { date:'3/31', day:'三', md:'0331', games:[
+      {g:1,time:'21:30-22:45',home:'中華黑',away:'中華紅'},
+      {g:2,time:'23:00-00:15',home:'中華藍',away:'中華白'},
+    ]},
+  ]},
+  { month:'4月', year:2027, days:[
+    { date:'4/2',  day:'五', md:'0402', games:[
+      {g:1,time:'23:00-00:15',home:'中華白',away:'中華紅'},
+    ]},
+    { date:'4/7',  day:'三', md:'0407', games:[
+      {g:1,time:'21:30-22:45',home:'中華白',away:'中華黑'},
+      {g:2,time:'23:00-00:15',home:'中華藍',away:'中華紅'},
+    ]},
+    { date:'4/9',  day:'五', md:'0409', games:[
+      {g:1,time:'23:00-00:15',home:'中華藍',away:'中華黑'},
+    ]},
+    { date:'4/12', day:'一', md:'0412', loc:'🏆 季後賽・準決賽', games:[
+      {g:1,time:'21:30 開賽',home:'第1名',away:'第4名'},
+    ]},
+    { date:'4/14', day:'三', md:'0414', loc:'🏆 季後賽・準決賽', games:[
+      {g:1,time:'21:30 開賽',home:'第2名',away:'第3名'},
+    ]},
+    { date:'4/16', day:'五', md:'0416', loc:'🏆 季後賽・冠軍賽', games:[
+      {g:1,time:'21:30 開賽',home:'準決賽勝隊',away:'準決賽勝隊'},
+    ]},
+    { date:'4/25–5/1', day:'日～六', md:'0425', loc:'🌏 IIHF 世錦賽 成年男子・台中', games:[]},
   ]},
 ];
 
@@ -1086,7 +1179,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1798110725, "at": "2026-12-24T19:12:05+08:00", "display": "12/24 19:12", "source": "render"};
+const BUILT = {"epoch": 1798159834, "at": "2026-12-25T08:50:34+08:00", "display": "12/25 08:50", "source": "render"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
