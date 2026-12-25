@@ -100,7 +100,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/25 16:32（Render）</span>
+  <span id="sync-info">最後同步：12/25 16:42（Render）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
@@ -224,6 +224,7 @@ let brEvId = localStorage.getItem('br_ev') || '';
 let brCatSel = '全部';
 let brBatsOnly = localStorage.getItem('br_bats') === '1';
 const brDmOpen = {};
+let brPastOpen = false;
 const BR_WD = '日一二三四五六';
 function brCatOf(div) { for (const k of ['小中','小高','國中']) if (div.startsWith(k)) return k; return div; }
 function brKey(ev, date, n) { return ev.refScope === 'day' ? date + '#' + n : String(n); }
@@ -259,7 +260,7 @@ function brSide(ev, idx, date, g, side, depth) {
 }
 function brIsBats(t) { return /蝙蝠/.test(t || ''); }
 function brSetBats(v) { brBatsOnly = v; localStorage.setItem('br_bats', v ? '1' : '0'); brRender(); }
-function brSetEv(id) { brEvId = id; brCatSel = '全部'; localStorage.setItem('br_ev', id); brRender(); }
+function brSetEv(id) { brEvId = id; brCatSel = '全部'; brPastOpen = false; localStorage.setItem('br_ev', id); brRender(); }
 function brSetCat(c) { brCatSel = c; brRender(); }
 function brToggleDm(k) { brDmOpen[k] = !brDmOpen[k]; brRender(); }
 function brEsc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
@@ -313,7 +314,10 @@ function brRender() {
   };
   up.forEach(d => html += dayHtml(d));
   const pastHtml = past.map(dayHtml).join('');
-  if (pastHtml) html += `<div style="margin:8px 0 10px;color:#555;font-size:14px;text-align:center;border-top:1px solid #333;padding-top:12px">── 已結束 ──</div>` + pastHtml;
+  if (pastHtml) {
+    const n = past.filter(d => dayHtml(d)).length;
+    html += `<button class="btn gray btn-sm" style="width:100%;margin:6px 0 12px" onclick="brPastOpen=!brPastOpen;brRender()">${brPastOpen ? '▲ 收起已結束場次' : '▼ 已結束場次（' + n + ' 天），點開看'}</button>` + (brPastOpen ? pastHtml : '');
+  }
   if (!shown) html += `<p style="color:#888">${brBatsOnly ? '這個賽事目前沒有蝙蝠出賽場次。' : '沒有符合的場次。'}</p>`;
   document.getElementById('br-list').innerHTML = html;
 }
@@ -1317,7 +1321,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1798187562, "at": "2026-12-25T16:32:42+08:00", "display": "12/25 16:32", "source": "render"};
+const BUILT = {"epoch": 1798188167, "at": "2026-12-25T16:42:47+08:00", "display": "12/25 16:42", "source": "render"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
