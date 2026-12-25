@@ -100,7 +100,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/25 16:50（Render）</span>
+  <span id="sync-info">最後同步：12/25 16:52（本機）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
@@ -160,7 +160,7 @@
     <button id="cal-btn-tpe" onclick="calSwitch('tpe')" class="btn" style="flex:1;margin:0">🏒 TPE Bats</button>
     <button id="cal-btn-jr" onclick="calSwitch('jr')" class="btn gray" style="flex:1;margin:0">📺 JR LIVE</button>
   </div>
-  <iframe id="cal-frame" src="https://calendar.google.com/calendar/embed?src=khe3f3dl9stgbac0s065ngchgc%40group.calendar.google.com&color=%23457357&src=km302edatkfnab5c6pbiov357c%40group.calendar.google.com&color=%2348eb28&src=n49hmtqf92j6p9u34hsu12k91s%40group.calendar.google.com&color=%2300C6C6&ctz=Asia%2FTaipei&mode=AGENDA&showCalendars=1&showTitle=0&showTabs=1&showNav=1&showPrint=0&showTz=0"
+  <iframe id="cal-frame" src="https://calendar.google.com/calendar/embed?src=khe3f3dl9stgbac0s065ngchgc%40group.calendar.google.com&color=%23457357&ctz=Asia%2FTaipei&mode=AGENDA&showCalendars=1&showTitle=0&showTabs=1&showNav=1&showPrint=0&showTz=0"
     style="border:0; width:100%; height:650px; border-radius:10px" frameborder="0" scrolling="no"></iframe>
 </div>
 
@@ -345,7 +345,7 @@ function setLog(id, msg) {
 
 function calSwitch(which) {
   const URLS = {
-    tpe: 'https://calendar.google.com/calendar/embed?src=khe3f3dl9stgbac0s065ngchgc%40group.calendar.google.com&color=%23457357&src=km302edatkfnab5c6pbiov357c%40group.calendar.google.com&color=%2348eb28&src=n49hmtqf92j6p9u34hsu12k91s%40group.calendar.google.com&color=%2300C6C6&ctz=Asia%2FTaipei&mode=AGENDA&showCalendars=1&showTitle=0&showTabs=1&showNav=1&showPrint=0&showTz=0',
+    tpe: 'https://calendar.google.com/calendar/embed?src=khe3f3dl9stgbac0s065ngchgc%40group.calendar.google.com&color=%23457357&ctz=Asia%2FTaipei&mode=AGENDA&showCalendars=1&showTitle=0&showTabs=1&showNav=1&showPrint=0&showTz=0',
     jr: 'https://calendar.google.com/calendar/embed?src=a3b8f09e148994e011428de4399a00c6c74964917637475ac0852cf0280ef9a9%40group.calendar.google.com&color=%23D81B60&ctz=Asia%2FTaipei&mode=AGENDA&showCalendars=0&showTitle=0&showTabs=1&showNav=1&showPrint=0&showTz=0',
   };
   document.getElementById('cal-frame').src = URLS[which];
@@ -1335,7 +1335,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1798188603, "at": "2026-12-25T16:50:03+08:00", "display": "12/25 16:50", "source": "render"};
+const BUILT = {"epoch": 1798188776, "at": "2026-12-25T16:52:56+08:00", "display": "12/25 16:52", "source": "local-file"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
