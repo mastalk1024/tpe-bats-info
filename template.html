@@ -74,10 +74,10 @@
 
 <div id="tab-br" class="panel">
   <h2 style="margin:4px 0 4px;font-size:22px">🦇 蝙蝠例行賽</h2>
-  <p style="color:#aaa;font-size:13px;margin:0 0 12px">比賽賽程與結果。🦇 標示蝙蝠出賽場次；比分出來後，晉級欄位會自動換成隊名。</p>
+  <p style="color:#aaa;font-size:13px;margin:0 0 12px">比賽賽程與結果。🦇 蝙蝠、🦌 帕克鹿出賽場次會標示；比分出來後，晉級欄位會自動換成隊名。</p>
   <div id="br-ev" style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"></div>
   <div id="br-cat" style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap"></div>
-  <label style="display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#ddd;margin-bottom:12px;cursor:pointer"><input type="checkbox" id="br-bats" onchange="brSetBats(this.checked)" style="width:18px;height:18px"> 只看蝙蝠</label>
+  <div id="br-team" style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap"></div>
   <div id="br-list"></div>
 </div>
 
@@ -90,6 +90,7 @@
   .br-badge { border-radius:5px; padding:1px 7px; font-size:13px; }
   .br-g { border-top:1px solid #2a2a2a; padding:9px 4px; }
   .br-g.bats { background:#2a2410; border-left:4px solid #f0c040; border-radius:6px; padding-left:8px; margin:2px 0; }
+  .br-g.pk { background:#2a1c10; border-left:4px solid #e08a3c; border-radius:6px; padding-left:8px; margin:2px 0; }
   .br-top { display:flex; gap:8px; align-items:center; font-size:13px; color:#aaa; flex-wrap:wrap; }
   .br-chip { background:#333; color:#ddd; border-radius:5px; padding:1px 7px; font-size:12px; }
   .br-m { display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:center; margin-top:6px; }
@@ -116,7 +117,8 @@
 // ===== 蝙蝠例行賽 =====
 let brEvId = localStorage.getItem('br_ev') || '';
 let brCatSel = '全部';
-let brBatsOnly = localStorage.getItem('br_bats') === '1';
+let brTeam = localStorage.getItem('br_team') ?? (localStorage.getItem('br_bats') === '1' ? '蝙蝠' : '');
+const BR_ICON = { '蝙蝠': '🦇', '帕克鹿': '🦌' };
 const brDmOpen = {};
 let brPastOpen = false;
 const BR_WD = '日一二三四五六';
@@ -163,7 +165,8 @@ function brYt(id, date, st, en) {
 }
 setInterval(() => { const p = document.getElementById('tab-br'); if (p && p.classList.contains('active')) brRender(); }, 60000);
 function brIsBats(t) { return /蝙蝠/.test(t || ''); }
-function brSetBats(v) { brBatsOnly = v; localStorage.setItem('br_bats', v ? '1' : '0'); brRender(); }
+function brSetTeam(t) { brTeam = t; localStorage.setItem('br_team', t); brRender(); }
+function brHas(x, t) { return (x.team || '').includes(t); }
 function brSetEv(id) { brEvId = id; brCatSel = '全部'; brPastOpen = false; localStorage.setItem('br_ev', id); brRender(); }
 function brSetCat(c) { brCatSel = c; brRender(); }
 function brToggleDm(k) { brDmOpen[k] = !brDmOpen[k]; brRender(); }
@@ -179,7 +182,10 @@ function brRender() {
   if (!['全部', ...cats].includes(brCatSel)) brCatSel = '全部';
   document.getElementById('br-cat').innerHTML = ['全部', ...cats].map(c =>
     `<button class="br-f ${c === brCatSel ? 'on' : ''}" onclick="brSetCat('${c}')">${brEsc(c)}</button>`).join('');
-  document.getElementById('br-bats').checked = brBatsOnly;
+  const teams = ev.teams || ['蝙蝠'];
+  if (brTeam && !teams.includes(brTeam)) brTeam = '';
+  document.getElementById('br-team').innerHTML = [['', '全部隊伍'], ...teams.map(t => [t, (BR_ICON[t] || '') + ' 只看' + t])].map(([t, lab]) =>
+    `<button class="br-f ${t === brTeam ? 'on' : ''}" onclick="brSetTeam('${t}')">${brEsc(lab)}</button>`).join('');
 
   const idx = brIndex(ev);
   const now = new Date();
@@ -191,8 +197,8 @@ function brRender() {
   const dayHtml = d => {
     const rows = d.games.map(g => {
       const h = brSide(ev, idx, d.date, g, 'h', 0), a = brSide(ev, idx, d.date, g, 'a', 0);
-      return { g, h, a, bats: brIsBats(h.team) || brIsBats(a.team) };
-    }).filter(r => (brCatSel === '全部' || brCatOf(r.g[3]) === brCatSel) && (!brBatsOnly || r.bats));
+      return { g, h, a, bats: brIsBats(h.team) || brIsBats(a.team), pk: brHas(h, '帕克鹿') || brHas(a, '帕克鹿') };
+    }).filter(r => (brCatSel === '全部' || brCatOf(r.g[3]) === brCatSel) && (!brTeam || brHas(r.h, brTeam) || brHas(r.a, brTeam)));
     if (!rows.length) return '';
     shown += rows.length;
     const isToday = d.date === today, isPast = d.date < today;
@@ -202,14 +208,14 @@ function brRender() {
     const k = ev.id + d.date;
     let out = `<div class="br-day ${isToday ? 'today' : isPast ? 'past' : ''}">
       <div class="br-dh">📅 ${dt.getMonth() + 1}/${dt.getDate()}（${BR_WD[dt.getDay()]}）${badge}<small>📍 ${brEsc(d.venue)}</small></div>`;
-    rows.forEach(({ g, h, a, bats }) => {
+    rows.forEach(({ g, h, a, bats, pk }) => {
       const o = g[7] || {}; const w = brWinner(g);
       const cls = s => (!o.sc ? '' : w === s ? ' win' : w ? ' lose' : '');
       const tm = (x, s) => x.team
-        ? `<div class="br-tm ${s}${cls(s)}">${brIsBats(x.team) ? '🦇 ' : ''}${brEsc(x.team)}${x.label ? `<small>${brEsc(x.label)}</small>` : ''}</div>`
+        ? `<div class="br-tm ${s}${cls(s)}">${brIsBats(x.team) ? '🦇 ' : brHas(x, '帕克鹿') ? '🦌 ' : ''}${brEsc(x.team)}${x.label ? `<small>${brEsc(x.label)}</small>` : ''}</div>`
         : `<div class="br-tm ${s} tbd">${brEsc(x.label || '待定')}<small>待定</small></div>`;
       const sc = o.sc ? `<div class="br-sc">${brEsc(o.sc)}${o.note ? `<div style="font-size:11px;color:#f0c040">${brEsc(o.note)}</div>` : ''}</div>` : '<div class="br-sc none">vs</div>';
-      out += `<div class="br-g ${bats ? 'bats' : ''}">
+      out += `<div class="br-g ${bats ? 'bats' : pk && brTeam === '帕克鹿' ? 'pk' : ''}">
         <div class="br-top"><span>#${g[0]}</span><b style="color:#fff">${g[1]}–${g[2]}</b><span class="br-chip">${brEsc(g[3])}</span><span>${brEsc(g[4])}</span>${o.yt ? brYt(o.yt, d.date, g[1], g[2]) : ''}</div>
         <div class="br-m">${tm(h, 'h')}${sc}${tm(a, 'a')}</div></div>`;
     });
@@ -222,7 +228,7 @@ function brRender() {
     const n = past.filter(d => dayHtml(d)).length;
     html += `<button class="btn gray btn-sm" style="width:100%;margin:6px 0 12px" onclick="brPastOpen=!brPastOpen;brRender()">${brPastOpen ? '▲ 收起已結束場次' : '▼ 已結束場次（' + n + ' 天），點開看'}</button>` + (brPastOpen ? pastHtml : '');
   }
-  if (!shown) html += `<p style="color:#888">${brBatsOnly ? '這個賽事目前沒有蝙蝠出賽場次。' : '沒有符合的場次。'}</p>`;
+  if (!shown) html += `<p style="color:#888">${brTeam ? '這個賽事目前沒有' + brEsc(brTeam) + '出賽場次。' : '沒有符合的場次。'}</p>`;
   document.getElementById('br-list').innerHTML = html;
 }
 </script>

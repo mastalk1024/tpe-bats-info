@@ -2,6 +2,7 @@
 // 每場：[場次, 開始, 結束, 組別, 階段, 主隊, 客隊, {sc:'主:客', w:'h'|'a'（同分時指定勝方）, note:'OT/PK', yt:'YouTube ID'}]
 // 主/客隊寫法：「說明|隊名」。隊名可寫 W:場次（勝方）、L:場次（敗方），比分填上後會自動換成隊名；
 // 隊名留空＝晉級隊伍要依積分判斷，結果出來後直接填隊名。
+// teams：「只看某隊」的按鈕（預設只有蝙蝠）。
 // refScope：'day'＝場次編號每天重算（假日盃）；'event'＝整個賽事連號（CCM）。
 const BR_EVENTS = [
   { id:'holiday', name:'假日盃', full:'第53屆假日盃曲棍球國際聯賽', sport:'🛼 路上', refScope:'day', days:[
@@ -42,7 +43,7 @@ const BR_EVENTS = [
       [14,'15:35','16:10','國中B','1.2名','第5場勝|W:5','第10場勝|W:10'],
     ]},
   ]},
-  { id:'ccm', name:'CCM', full:'CCM全國冰球聯賽', sport:'🧊 冰上', refScope:'event', days:[
+  { id:'ccm', name:'CCM', full:'CCM全國冰球聯賽', sport:'🧊 冰上', refScope:'event', teams:['蝙蝠','帕克鹿'], days:[
     { date:'2027-01-09', venue:'土城國民運動中心', dm:'dm/ccm_20270109.jpg', games:[
       [88,'10:00','10:40','小中組U10','預賽','預賽二|TIGERS','預賽七|BENGALS'],
       [89,'10:40','11:20','小中組U10','預賽','預賽三|海豹','預賽六|帕克鹿'],
