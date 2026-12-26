@@ -100,7 +100,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/26 01:04（本機）</span>
+  <span id="sync-info">最後同步：12/26 16:45（本機）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
@@ -571,6 +571,15 @@ const CT_SCHEDULE = [
       {g:1,time:'23:00-00:15',home:'中華白',away:'中華黑'},
     ]},
     { date:'1/8–1/24', day:'五～日', md:'0108', postponed:'⏸ 聯賽暫停・中華隊出賽 IIHF 世錦賽：U18 女子（冰島）1/11–1/17、U20 男子（塞爾維亞）1/17–1/23', games:[]},
+    { date:'1/12', day:'二', md:'0112', loc:'🇮🇸 IIHF U18 女子世錦賽 二級B組・冰島 亞庫來利・台灣時間', games:[
+      {g:1,time:'00:00',home:'女U18 比利時',away:'女U18 中華台北',localTime:'預賽1・冰島當地 1/11 16:00'},
+    ]},
+    { date:'1/13', day:'三', md:'0113', loc:'🇮🇸 IIHF U18 女子世錦賽 二級B組・冰島 亞庫來利・台灣時間', games:[
+      {g:1,time:'00:00',home:'女U18 紐西蘭',away:'女U18 中華台北',localTime:'預賽2・冰島當地 1/12 16:00'},
+    ]},
+    { date:'1/15', day:'五', md:'0115', loc:'🇮🇸 IIHF U18 女子世錦賽 二級B組・冰島 亞庫來利・台灣時間', games:[
+      {g:1,time:'00:00',home:'女U18 中華台北',away:'女U18 墨西哥',localTime:'預賽3・冰島當地 1/14 16:00'},
+    ]},
     { date:'1/25', day:'一', md:'0125', games:[
       {g:1,time:'23:00-00:15',home:'中華藍',away:'中華紅'},
     ]},
@@ -762,7 +771,9 @@ const CT_IIHF_RULES = [
 const CT_IIHF2027 = [
   { cat:'U18 女子', link:'https://www.iihf.com/tournaments/2027/2027-iihf-ww18-iib', c:'#e74c3c', div:'二級B組（Division II Group B）', date:'1/11（一）– 1/17（日）', city:'🇮🇸 冰島・亞庫來利 Akureyri',
     me:'B', A:['紐西蘭','墨西哥','比利時'], B:['冰島（地主）','中華台北','南非'],
-    opp:'預賽對手：A組 紐西蘭、墨西哥、比利時', sched:null,
+    opp:'預賽對手：A組 紐西蘭、墨西哥、比利時',
+    sched:['1/12（二）00:00｜預賽1　比利時 vs 中華台北｜當地 1/11 16:00','1/13（三）00:00｜預賽2　紐西蘭 vs 中華台北｜當地 1/12 16:00','1/15（五）00:00｜預賽3　中華台北 vs 墨西哥｜當地 1/14 16:00'],
+    schedNote:'以上為台灣時間（UTC+8）；亞庫來利為 UTC+0，台灣時間 = 當地 +8 小時。晉級賽與保級賽視預賽排名而定。',
     bg:'2026年二級B組第5名，成功保級。',
     view:'冰島（2026年銀牌）、比利時（2026年銅牌）是奪冠升級（目標二級A組）的熱門；墨西哥、紐西蘭與中華隊實力接近，對這兩隊的勝負決定能否搶進 B 組前二、避開保級戰。' },
   { cat:'U20 男子', link:'https://www.iihf.com/tournaments/2027/2027-iihf-wm20-iib', c:'#3498db', div:'二級B組（Division II Group B）', date:'1/17（日）– 1/23（六）', city:'🇷🇸 塞爾維亞・貝爾格勒 Belgrade（Pionir Ice Rink）',
@@ -1369,7 +1380,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1798218253, "at": "2026-12-26T01:04:13+08:00", "display": "12/26 01:04", "source": "local-file"};
+const BUILT = {"epoch": 1798274709, "at": "2026-12-26T16:45:09+08:00", "display": "12/26 16:45", "source": "local-file"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
