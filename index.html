@@ -100,7 +100,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/26 18:50（Render）</span>
+  <span id="sync-info">最後同步：12/26 21:29（本機）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
@@ -220,6 +220,8 @@
   .br-f { background:#222; color:#ccc; border:1px solid #444; border-radius:16px; padding:5px 12px; font-size:13px; cursor:pointer; }
   .br-f.on { background:#ff0000; border-color:#ff0000; color:#fff; }
   .br-dm img { width:100%; border-radius:8px; margin-top:8px; }
+  .br-fold { background:#333; color:#ddd; border:1px solid #555; border-radius:6px; width:30px; height:28px; font-size:13px; cursor:pointer; padding:0; flex:none; }
+  .br-day.shut .br-dh { margin-bottom:0; }
   .br-f.cat { border-color:var(--cc); color:var(--cc); }
   .br-f.cat.on { background:var(--cc); border-color:var(--cc); color:#fff; }
   .br-chip.cat { background:var(--cc); color:#fff; font-weight:bold; }
@@ -238,6 +240,7 @@ let brCatSel = '全部';
 let brTeam = localStorage.getItem('br_team') ?? (localStorage.getItem('br_bats') === '1' ? '蝙蝠' : '');
 const BR_ICON = { '蝙蝠': '🦇', '帕克鹿': '🦌' };
 const brDmOpen = {};
+const brDayOpen = {};
 let brPastOpen = false;
 const BR_WD = '日一二三四五六';
 // 歲組顏色：上方組別按鈕與每場時間後的組別標籤用同一個顏色
@@ -308,6 +311,7 @@ function brHas(x, t) { return (x.team || '').includes(t); }
 function brSetEv(id) { brEvId = id; brCatSel = '全部'; brPastOpen = false; localStorage.setItem('br_ev', id); brRender(); }
 function brSetCat(c) { brCatSel = c; brRender(); }
 function brToggleDm(k) { brDmOpen[k] = !brDmOpen[k]; brRender(); }
+function brToggleDay(k, cur) { brDayOpen[k] = !cur; brRender(); }
 function brEsc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function brRender() {
   if (typeof BR_EVENTS === 'undefined') { document.getElementById('br-list').innerHTML = '<p style="color:#888">賽程資料載入失敗，請重新整理。</p>'; return; }
@@ -344,8 +348,10 @@ function brRender() {
     const badge = isToday ? '<span class="br-badge" style="background:#3498db;color:#fff">今天</span>'
       : isPast ? '<span class="br-badge" style="background:#333;color:#888">結束</span>' : '';
     const k = ev.id + d.date;
-    let out = `<div class="br-day ${isToday ? 'today' : isPast ? 'past' : ''}">
-      <div class="br-dh">📅 ${dt.getMonth() + 1}/${dt.getDate()}（${BR_WD[dt.getDay()]}）${badge}<small>📍 ${brEsc(d.venue)}</small></div>`;
+    const open = k in brDayOpen ? brDayOpen[k] : isToday;
+    let out = `<div class="br-day ${isToday ? 'today' : isPast ? 'past' : ''}${open ? '' : ' shut'}">
+      <div class="br-dh"><button class="br-fold" title="${open ? '收攏' : '展開'}" onclick="brToggleDay('${k}',${open})">${open ? '▼' : '▶'}</button>📅 ${dt.getMonth() + 1}/${dt.getDate()}（${BR_WD[dt.getDay()]}）${badge}<small>📍 ${brEsc(d.venue)}</small>${open ? '' : `<small>・${rows.length} 場</small>`}</div>`;
+    if (!open) return out + '</div>';
     rows.forEach(({ g, h, a, bats, pk }) => {
       const o = g[7] || {}; const w = brWinner(g);
       const cls = s => (!o.sc ? '' : w === s ? ' win' : w ? ' lose' : '');
@@ -1380,7 +1386,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1798282219, "at": "2026-12-26T18:50:19+08:00", "display": "12/26 18:50", "source": "render"};
+const BUILT = {"epoch": 1798291799, "at": "2026-12-26T21:29:59+08:00", "display": "12/26 21:29", "source": "local-file"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
