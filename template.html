@@ -49,7 +49,7 @@
   <div class="tabs">
     <button class="tab active" onclick="switchTab('calendar', this)" style="white-space:nowrap">📅 行事曆</button>
     <button class="tab" onclick="switchTab('ct', this)" style="white-space:nowrap">🏒 培訓隊</button>
-    <button class="tab" onclick="switchTab('br', this)" style="white-space:nowrap">🦇 蝙蝠例行賽</button>
+    <button class="tab" onclick="switchTab('br', this)" style="white-space:nowrap">🦇 年度例行賽</button>
     <button class="tab" onclick="switchTab('equip', this)" style="white-space:nowrap">🎒 球裝清單</button>
   </div>
 </div>
@@ -73,7 +73,7 @@
 </div>
 
 <div id="tab-br" class="panel">
-  <h2 style="margin:4px 0 4px;font-size:22px">🦇 蝙蝠例行賽</h2>
+  <h2 style="margin:4px 0 4px;font-size:22px">🦇 年度例行賽</h2>
   <p style="color:#aaa;font-size:13px;margin:0 0 12px">比賽賽程與結果。🦇 蝙蝠、🦌 帕克鹿出賽場次會標示；比分出來後，晉級欄位會自動換成隊名。</p>
   <div id="br-ev" style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"></div>
   <div id="br-cat" style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap"></div>
@@ -122,7 +122,7 @@
 
 <script src="bats_games.js"></script>
 <script>
-// ===== 蝙蝠例行賽 =====
+// ===== 年度例行賽 =====
 let brEvId = localStorage.getItem('br_ev') || '';
 let brCatSel = '全部';
 let brTeam = localStorage.getItem('br_team') ?? (localStorage.getItem('br_bats') === '1' ? '蝙蝠' : '');
