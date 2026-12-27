@@ -100,7 +100,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/27 08:50（本機）</span>
+  <span id="sync-info">最後同步：12/27 13:00（本機）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
@@ -566,7 +566,7 @@ const CT_SCHEDULE = [
       {g:7,time:'17:00-19:00',home:'男U18 泰國',away:'男U18 中華台北'},
       {g:9,time:'21:30-23:30',home:'女U18 泰國',away:'女U18 中華台北'},
     ]},
-    { date:'12/30', day:'三', md:'1230', loc:'🇭🇰 元旦杯（香港）U18・暫定賽程・香港=台灣時間', postponed:'⚠️ 代表隊 12/27–12/31 赴港移地訓練，台北聯賽暫停（G1 中華藍 vs 中華白、G2 中華黑 vs 中華紅）；同組合於 1/27 同時段舉行', games:[
+    { date:'12/30', day:'三', md:'1230', loc:'🇭🇰 元旦杯（香港）U18・暫定賽程・香港=台灣時間', postponed:'⚠️ 代表隊赴香港比賽，台北聯賽暫停（G1 中華藍 vs 中華白、G2 中華黑 vs 中華紅），原時段改為訓練：21:30 U18、23:00 U20/成人；同組合於 1/27 同時段舉行。下一場聯賽：1/6（三）23:00 中華白 vs 中華黑', games:[
       {g:10,time:'10:00-12:00',home:'女U18 第2名',away:'女U18 第3名',localTime:'元旦杯季軍賽・待排名'},
       {g:11,time:'13:00-15:00',home:'男U18 第3名',away:'男U18 第4名',localTime:'元旦杯・待排名'},
       {g:12,time:'16:00-18:00',home:'男U18 第2名',away:'男U18 第1名',localTime:'元旦杯決賽・待排名'},
@@ -1220,6 +1220,10 @@ const CT_TRAINING = [
       {label:'第一梯次',group:'U18',fitness:'20:30-21:15',ice:'21:30-22:45'},
       {label:'第二梯次',group:'成男/U20',fitness:'22:00-22:45',ice:'23:00-00:15'},
     ]},
+    { date:'12/30', day:'三', md:'1230', note:'聯賽暫停改訓練', sessions:[
+      {label:'第一梯次',group:'U18',ice:'21:30-22:45'},
+      {label:'第二梯次',group:'成男/U20',ice:'23:00-00:15'},
+    ]},
   ]},
 ];
 const TRAIN_GC = {
@@ -1387,7 +1391,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1798332656, "at": "2026-12-27T08:50:56+08:00", "display": "12/27 08:50", "source": "local-file"};
+const BUILT = {"epoch": 1798347614, "at": "2026-12-27T13:00:14+08:00", "display": "12/27 13:00", "source": "local-file"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
