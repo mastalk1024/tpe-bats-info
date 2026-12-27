@@ -100,7 +100,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/26 21:29（本機）</span>
+  <span id="sync-info">最後同步：12/27 08:44（本機）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
@@ -296,10 +296,11 @@ function brSide(ev, idx, date, g, side, depth) {
   return { label, team };
 }
 // 直播狀態依賽程時間判斷：開賽前＝▶ 直播、開賽到結束後 15 分鐘＝綠點閃爍「直播中」、之後＝已結束（連結可看重播）
-function brYt(id, date, st, en) {
+function brYt(id, date, st, en, ended) {
   const now = Date.now(), s = new Date(date + 'T' + st + ':00+08:00').getTime();
   let e = new Date(date + 'T' + en + ':00+08:00').getTime(); if (e < s) e += 86400000;
   const url = `https://www.youtube.com/watch?v=${id}`;
+  if (ended) return `<a class="br-yt done" href="${url}" target="_blank" rel="noopener">⏹ 已結束・看重播</a>`;
   if (now >= s && now <= e + 15 * 60000) return `<a class="br-yt live" href="${url}" target="_blank" rel="noopener"><span class="br-dot"></span>直播中</a>`;
   if (now > e + 15 * 60000) return `<a class="br-yt done" href="${url}" target="_blank" rel="noopener">⏹ 已結束・看重播</a>`;
   return `<a class="br-yt" href="${url}" target="_blank" rel="noopener">▶ 直播</a>`;
@@ -360,7 +361,7 @@ function brRender() {
         : `<div class="br-tm ${s} tbd">${brEsc(x.label || '待定')}<small>待定</small></div>`;
       const sc = o.sc ? `<div class="br-sc">${brEsc(o.sc)}${o.note ? `<div style="font-size:11px;color:#f0c040">${brEsc(o.note)}</div>` : ''}</div>` : '<div class="br-sc none">vs</div>';
       out += `<div class="br-g ${bats ? 'bats' : pk && brTeam === '帕克鹿' ? 'pk' : ''}">
-        <div class="br-top"><span>#${g[0]}</span><b style="color:#fff">${g[1]}–${g[2]}</b><span class="br-chip cat" style="--cc:${brCatColor(brCatOf(g[3]))}">${brEsc(g[3])}</span>${brStage(g[4])}${o.yt ? brYt(o.yt, d.date, g[1], g[2]) : ''}</div>
+        <div class="br-top"><span>#${g[0]}</span><b style="color:#fff">${g[1]}–${g[2]}</b><span class="br-chip cat" style="--cc:${brCatColor(brCatOf(g[3]))}">${brEsc(g[3])}</span>${brStage(g[4])}${o.yt ? brYt(o.yt, d.date, g[1], g[2], !!o.sc) : ''}</div>
         <div class="br-m">${tm(h, 'h')}${sc}${tm(a, 'a')}</div></div>`;
     });
     if (d.dm) out += `<div class="br-dm"><button class="btn gray btn-sm" onclick="brToggleDm('${k}')">📄 ${brDmOpen[k] ? '收起' : '看'} DM 原圖</button>${brDmOpen[k] ? `<a href="${d.dm}" target="_blank" rel="noopener"><img src="${d.dm}" alt="DM"></a>` : ''}</div>`;
@@ -1386,7 +1387,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1798291799, "at": "2026-12-26T21:29:59+08:00", "display": "12/26 21:29", "source": "local-file"};
+const BUILT = {"epoch": 1798332281, "at": "2026-12-27T08:44:41+08:00", "display": "12/27 08:44", "source": "local-file"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
