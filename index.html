@@ -100,7 +100,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/27 08:44（本機）</span>
+  <span id="sync-info">最後同步：12/27 08:50（本機）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
@@ -232,7 +232,7 @@
   .br-stg.third { background:#b0703a; color:#fff; }
 </style>
 
-<script src="bats_games.js"></script>
+<script>document.write('<script src="bats_games.js?t=' + Date.now() + '"><\/script>');</script>
 <script>
 // ===== 年度例行賽 =====
 let brEvId = localStorage.getItem('br_ev') || '';
@@ -1387,7 +1387,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1798332281, "at": "2026-12-27T08:44:41+08:00", "display": "12/27 08:44", "source": "local-file"};
+const BUILT = {"epoch": 1798332656, "at": "2026-12-27T08:50:56+08:00", "display": "12/27 08:50", "source": "local-file"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
@@ -1576,7 +1576,11 @@ async function syncNow() {
 async function checkNew() {
   try {
     const v = await fetchVersion();
-    if (v.built_epoch > BUILT.epoch) document.getElementById('stale-banner').style.display = 'block';
+    if (v.built_epoch > BUILT.epoch) {
+      // 有新版頁面：自動換到新版（同一個 v 已試過就只顯示提示，避免一直重載）
+      if (new URLSearchParams(location.search).get('v') !== String(v.built_epoch)) location.replace(location.pathname + '?v=' + v.built_epoch + location.hash);
+      else document.getElementById('stale-banner').style.display = 'block';
+    }
   } catch (e) { /* 本機開檔或離線時略過 */ }
 }
 checkNew();
