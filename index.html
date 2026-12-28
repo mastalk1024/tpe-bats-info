@@ -100,7 +100,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/27 18:58（Render）</span>
+  <span id="sync-info">最後同步：12/28 13:03（Render）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
@@ -184,7 +184,7 @@
 
 <div id="tab-br" class="panel">
   <h2 style="margin:4px 0 4px;font-size:22px">🦇 年度例行賽</h2>
-  <p style="color:#aaa;font-size:13px;margin:0 0 12px">比賽賽程與結果。🦇 蝙蝠、🦌 帕克鹿出賽場次會標示；比分出來後，晉級欄位會自動換成隊名。</p>
+  <p style="color:#aaa;font-size:13px;margin:0 0 12px">比賽賽程與結果。🦇 蝙蝠、🦌 帕克鹿、🏒 中華台北出賽場次會標示；比分出來後，晉級欄位會自動換成隊名。</p>
   <div id="br-ev" style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"></div>
   <div id="br-cat" style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap"></div>
   <div id="br-team" style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap"></div>
@@ -238,7 +238,7 @@
 let brEvId = localStorage.getItem('br_ev') || '';
 let brCatSel = '全部';
 let brTeam = localStorage.getItem('br_team') ?? (localStorage.getItem('br_bats') === '1' ? '蝙蝠' : '');
-const BR_ICON = { '蝙蝠': '🦇', '帕克鹿': '🦌' };
+const BR_ICON = { '蝙蝠': '🦇', '帕克鹿': '🦌', '中華台北': '🏒' };
 const brDmOpen = {};
 const brDayOpen = {};
 let brPastOpen = false;
@@ -306,7 +306,7 @@ function brYt(id, date, st, en, ended) {
   return `<a class="br-yt" href="${url}" target="_blank" rel="noopener">▶ 直播</a>`;
 }
 setInterval(() => { const p = document.getElementById('tab-br'); if (p && p.classList.contains('active')) brRender(); }, 60000);
-function brIsBats(t) { return /蝙蝠/.test(t || ''); }
+function brIsBats(t) { return /蝙蝠|中華台北/.test(t || ''); }
 function brSetTeam(t) { brTeam = t; localStorage.setItem('br_team', t); brRender(); }
 function brHas(x, t) { return (x.team || '').includes(t); }
 function brSetEv(id) { brEvId = id; brCatSel = '全部'; brPastOpen = false; localStorage.setItem('br_ev', id); brRender(); }
@@ -357,7 +357,7 @@ function brRender() {
       const o = g[7] || {}; const w = brWinner(g);
       const cls = s => (!o.sc ? '' : w === s ? ' win' : w ? ' lose' : '');
       const tm = (x, s) => x.team
-        ? `<div class="br-tm ${s}${cls(s)}">${brIsBats(x.team) ? '🦇 ' : brHas(x, '帕克鹿') ? '🦌 ' : ''}${brEsc(x.team)}${x.label ? `<small>${brEsc(x.label)}</small>` : ''}</div>`
+        ? `<div class="br-tm ${s}${cls(s)}">${/中華台北/.test(x.team || '') ? '🏒 ' : brIsBats(x.team) ? '🦇 ' : brHas(x, '帕克鹿') ? '🦌 ' : ''}${brEsc(x.team)}${x.label ? `<small>${brEsc(x.label)}</small>` : ''}</div>`
         : `<div class="br-tm ${s} tbd">${brEsc(x.label || '待定')}<small>待定</small></div>`;
       const sc = o.sc ? `<div class="br-sc">${brEsc(o.sc)}${o.note ? `<div style="font-size:11px;color:#f0c040">${brEsc(o.note)}</div>` : ''}</div>` : '<div class="br-sc none">vs</div>';
       out += `<div class="br-g ${bats ? 'bats' : pk && brTeam === '帕克鹿' ? 'pk' : ''}">
@@ -1391,7 +1391,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1798369101, "at": "2026-12-27T18:58:21+08:00", "display": "12/27 18:58", "source": "render"};
+const BUILT = {"epoch": 1798434226, "at": "2026-12-28T13:03:46+08:00", "display": "12/28 13:03", "source": "render"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
