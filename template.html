@@ -204,11 +204,20 @@ function brSetCat(c) { brCatSel = c; brRender(); }
 function brToggleDm(k) { brDmOpen[k] = !brDmOpen[k]; brRender(); }
 function brToggleDay(k, cur) { brDayOpen[k] = !cur; brRender(); }
 function brEsc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function brSortedEvents() {
+  const t = new Date(), today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  const key = e => { const ds = e.days.map(d => d.date).sort(); const nx = ds.find(d => d >= today);
+    return nx ? [0, nx] : [1, ds[ds.length - 1] || '']; };
+  return BR_EVENTS.slice().sort((a, b) => { const x = key(a), y = key(b);
+    if (x[0] !== y[0]) return x[0] - y[0];
+    return x[0] === 0 ? x[1].localeCompare(y[1]) : y[1].localeCompare(x[1]); });
+}
 function brRender() {
   if (typeof BR_EVENTS === 'undefined') { document.getElementById('br-list').innerHTML = '<p style="color:#888">賽程資料載入失敗，請重新整理。</p>'; return; }
-  if (!BR_EVENTS.some(e => e.id === brEvId)) brEvId = BR_EVENTS[0].id;
+  const brEvs = brSortedEvents();
+  if (!BR_EVENTS.some(e => e.id === brEvId)) brEvId = brEvs[0].id;
   const ev = BR_EVENTS.find(e => e.id === brEvId);
-  document.getElementById('br-ev').innerHTML = BR_EVENTS.map(e =>
+  document.getElementById('br-ev').innerHTML = brEvs.map(e =>
     `<button class="btn btn-sm ${e.id === brEvId ? '' : 'gray'}" style="flex:1;min-width:90px;margin:0" onclick="brSetEv('${e.id}')">${e.sport} ${brEsc(e.name)}</button>`).join('');
   const cats = [];
   ev.days.forEach(d => d.games.forEach(g => { const c = brCatOf(g[3]); if (!cats.includes(c)) cats.push(c); }));
