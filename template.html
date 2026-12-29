@@ -268,10 +268,7 @@ function brRender() {
   };
   up.forEach(d => html += dayHtml(d));
   const pastHtml = past.map(dayHtml).join('');
-  if (pastHtml) {
-    const n = past.filter(d => dayHtml(d)).length;
-    html += `<button class="btn gray btn-sm" style="width:100%;margin:6px 0 12px" onclick="brPastOpen=!brPastOpen;brRender()">${brPastOpen ? '▲ 收起已結束場次' : '▼ 已結束場次（' + n + ' 天），點開看'}</button>` + (brPastOpen ? pastHtml : '');
-  }
+  if (pastHtml) html += `<div style="color:#888;font-size:13px;margin:10px 0 6px">── 已結束場次（點 ▶ 展開看比分）──</div>` + pastHtml;
   if (!shown) html += `<p style="color:#888">${brTeam ? '這個賽事目前沒有' + brEsc(brTeam) + '出賽場次。' : '沒有符合的場次。'}</p>`;
   document.getElementById('br-list').innerHTML = html;
 }
