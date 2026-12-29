@@ -100,7 +100,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：12/28 17:00（Render）</span>
+  <span id="sync-info">最後同步：12/29 14:47（本機）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
@@ -255,7 +255,7 @@ function brCatColor(c) {
 function brStageCls(s) {
   if (/冠軍|冠亞|1\.2名/.test(s)) return 'champ';
   if (/季軍|3\.4名/.test(s)) return 'third';
-  if (/四強/.test(s)) return 'semi';
+  if (/四強|準決賽/.test(s)) return 'semi';
   if (/^決賽$|總決賽/.test(s)) return 'final';
   return '';
 }
@@ -1400,7 +1400,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1798448445, "at": "2026-12-28T17:00:45+08:00", "display": "12/28 17:00", "source": "render"};
+const BUILT = {"epoch": 1798526856, "at": "2026-12-29T14:47:36+08:00", "display": "12/29 14:47", "source": "local-file"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';

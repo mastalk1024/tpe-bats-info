@@ -145,7 +145,7 @@ function brCatColor(c) {
 function brStageCls(s) {
   if (/冠軍|冠亞|1\.2名/.test(s)) return 'champ';
   if (/季軍|3\.4名/.test(s)) return 'third';
-  if (/四強/.test(s)) return 'semi';
+  if (/四強|準決賽/.test(s)) return 'semi';
   if (/^決賽$|總決賽/.test(s)) return 'final';
   return '';
 }
