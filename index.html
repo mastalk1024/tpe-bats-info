@@ -100,7 +100,7 @@
 <p class="subtitle">行事曆 ＋ 國家培訓隊資訊</p>
 
 <div id="sync-bar">
-  <span id="sync-info">最後同步：01/01 20:13（Render）</span>
+  <span id="sync-info">最後同步：01/02 17:10（本機）</span>
   <button id="sync-btn" class="btn gray btn-sm" onclick="syncNow()">🔄 立即同步</button>
   <button class="btn gray btn-sm" onclick="toggleSyncSettings()" title="同步設定">⚙️</button>
   <button id="reorder-btn" class="btn gray btn-sm" onclick="toggleReorder()" title="調整按鈕順序">↕ 調整順序</button>
@@ -1231,6 +1231,103 @@ const CT_TRAINING = [
       {label:'第二梯次',group:'成男/U20',ice:'23:00-00:15'},
     ]},
   ]},
+  // 2027 訓練時間表（1月–4月，協會公告圖）：第一段 體能20:30/上冰21:30-22:45、第二段 體能22:00/上冰23:00-00:15、練習賽 21:30-00:15
+  { month:'1月', year:2027, days:[
+    { date:'1/4', day:'一', md:'0104', sessions:[
+      {label:'第一段',group:'成女',fitness:'20:30',ice:'21:30-22:45'},
+      {label:'訓練',group:'U18女',fitness:'20:30',ice:'21:30-00:15'},
+    ]},
+    { date:'1/6', day:'三', md:'0106', sessions:[
+      {label:'第一段',group:'成女',fitness:'20:30',ice:'21:30-22:45'},
+      {label:'第一段',group:'U18女',fitness:'20:30',ice:'21:30-22:45'},
+    ]},
+    { date:'1/8', day:'五', md:'0108', note:'練習賽', sessions:[
+      {label:'練習賽',group:'成男 vs U20',ice:'21:30-00:15'},
+    ]},
+    { date:'1/10', day:'日', md:'0110', note:'練習賽', sessions:[
+      {label:'練習賽',group:'成男 vs U20',ice:'21:30-00:15'},
+    ]},
+    { date:'1/11', day:'一', md:'0111', note:'練習賽', sessions:[
+      {label:'練習賽',group:'成男 vs U20',ice:'21:30-00:15'},
+    ]},
+    { date:'1/13', day:'三', md:'0113', note:'練習賽', sessions:[
+      {label:'練習賽',group:'成男 vs U20',ice:'21:30-00:15'},
+    ]},
+    { date:'1/15', day:'五', md:'0115', sessions:[
+      {label:'第一段',group:'U18男',fitness:'20:30',ice:'21:30-22:45'},
+      {label:'第二段',group:'成男',fitness:'22:00',ice:'23:00-00:15'},
+    ]},
+    { date:'1/18', day:'一', md:'0118', sessions:[
+      {label:'第一段',group:'U18男',fitness:'20:30',ice:'21:30-22:45'},
+      {label:'第二段',group:'成男',fitness:'22:00',ice:'23:00-00:15'},
+    ]},
+    { date:'1/20', day:'三', md:'0120', sessions:[
+      {label:'第一段',group:'U18男',fitness:'20:30',ice:'21:30-22:45'},
+      {label:'第二段',group:'成男',fitness:'22:00',ice:'23:00-00:15'},
+    ]},
+    { date:'1/22', day:'五', md:'0122', sessions:[
+      {label:'第一段',group:'成女',fitness:'20:30',ice:'21:30-22:45'},
+      {label:'第二段',group:'成男',fitness:'22:00',ice:'23:00-00:15'},
+    ]},
+    { date:'1/25', day:'一', md:'0125', sessions:[
+      {label:'第一段',group:'U18男',fitness:'20:30',ice:'21:30-22:45'},
+    ]},
+  ]},
+  { month:'2月', year:2027, days:[
+    { date:'2/1', day:'一', md:'0201', sessions:[
+      {label:'第一段',group:'U18男',fitness:'20:30',ice:'21:30-22:45'},
+    ]},
+    { date:'2/15', day:'一', md:'0215', sessions:[
+      {label:'第一段',group:'U18男',fitness:'20:30',ice:'21:30-22:45'},
+    ]},
+    { date:'2/19', day:'五', md:'0219', sessions:[
+      {label:'第一段',group:'成女',fitness:'20:30',ice:'21:30-22:45'},
+    ]},
+    { date:'2/22', day:'一', md:'0222', sessions:[
+      {label:'第一段',group:'U18男',fitness:'20:30',ice:'21:30-22:45'},
+    ]},
+    { date:'2/26', day:'五', md:'0226', sessions:[
+      {label:'第一段',group:'成女',fitness:'20:30',ice:'21:30-22:45'},
+    ]},
+  ]},
+  { month:'3月', year:2027, days:[
+    { date:'3/3', day:'三', md:'0303', sessions:[
+      {label:'第一段',group:'成女',fitness:'20:30',ice:'21:30-22:45'},
+      {label:'第二段',group:'成男',fitness:'22:00',ice:'23:00-00:15'},
+    ]},
+    { date:'3/5', day:'五', md:'0305', sessions:[
+      {label:'第一段',group:'成女',fitness:'20:30',ice:'21:30-22:45'},
+      {label:'第二段',group:'成男',fitness:'22:00',ice:'23:00-00:15'},
+    ]},
+    { date:'3/12', day:'五', md:'0312', sessions:[
+      {label:'第一段',group:'成女',fitness:'20:30',ice:'21:30-22:45'},
+    ]},
+    { date:'3/19', day:'五', md:'0319', sessions:[
+      {label:'第一段',group:'成女',fitness:'20:30',ice:'21:30-22:45'},
+      {label:'第二段',group:'成男',fitness:'22:00',ice:'23:00-00:15'},
+    ]},
+    { date:'3/26', day:'五', md:'0326', sessions:[
+      {label:'第一段',group:'成女',fitness:'20:30',ice:'21:30-22:45'},
+    ]},
+  ]},
+  { month:'4月', year:2027, days:[
+    { date:'4/2', day:'五', md:'0402', sessions:[
+      {label:'第一段',group:'成女',fitness:'20:30',ice:'21:30-22:45'},
+    ]},
+    { date:'4/9', day:'五', md:'0409', sessions:[
+      {label:'第一段',group:'成女',fitness:'20:30',ice:'21:30-22:45'},
+    ]},
+    { date:'4/19', day:'一', md:'0419', note:'練習賽', sessions:[
+      {label:'練習賽',group:'成男',ice:'21:30-00:15'},
+    ]},
+    { date:'4/21', day:'三', md:'0421', note:'練習賽', sessions:[
+      {label:'練習賽',group:'成男',ice:'21:30-00:15'},
+    ]},
+    { date:'4/23', day:'五', md:'0423', note:'練習賽', sessions:[
+      {label:'練習賽',group:'成男',ice:'21:30-00:15'},
+    ]},
+  ]},
+
 ];
 const TRAIN_GC = {
   'ABCD':{bg:'#143d1f',fg:'#4ec96e'},
@@ -1239,6 +1336,12 @@ const TRAIN_GC = {
   'U18':{bg:'#0d2a1a',fg:'#4ef08a'},
   '成男/U20':{bg:'#1a1a3d',fg:'#88aaff'},
   '成女/U18女':{bg:'#3d0a2a',fg:'#ff88cc'},
+  '成男':{bg:'#1a1a3d',fg:'#88aaff'},
+  '成女':{bg:'#3d0a2a',fg:'#ff88cc'},
+  'U18男':{bg:'#0d2a1a',fg:'#4ef08a'},
+  'U20男':{bg:'#2a1540',fg:'#c08cff'},
+  'U18女':{bg:'#3d200a',fg:'#ffb070'},
+  '成男 vs U20':{bg:'#4a1010',fg:'#f07070'},
 };
 
 function renderTraining() {
@@ -1254,7 +1357,7 @@ function renderTraining() {
     if (!d.games.length) return;
     const key = String(m.year||2026) + d.md;
     const t = allDays.find(x => x.type === 'train' && x.md === key);
-    if (t) { t.mergedGames = d.games; t.loc = d.loc; t.tag = d.tag; return; }
+    if (t) { t.mergedGames = d.games; t.mergedLoc = d.loc; t.tag = d.tag; return; }
     allDays.push({...d, type:'match', month:m.month, md: key});
   }));
   // 開始時間（凌晨 0–5 點視為隔天，排在最後）
@@ -1377,7 +1480,7 @@ function renderTraining() {
         <div style="font-weight:bold;font-size:18px;margin-bottom:8px;color:${isToday?'#5af':'#fff'}">🏋️ ${d.date}（${d.day}）${badge}${noteHtml}${matchBadge}</div>${d.loc?`<div style="margin:-4px 0 6px;color:#f0d070;font-size:14px">${d.loc}</div>`:''}`;
       const items = [
         ...d.sessions.map(s => ({start:_startMin(s.fitness||s.ice), html:_sessHtml(s)})),
-        ...mg.map(g => ({start:_startMin(g.fitness||g.time), html:_gameHtml(g)})),
+        ...mg.map((g,i) => ({start:_startMin(g.fitness||g.time), html:(i===0&&d.mergedLoc?`<div style="margin:6px 0 2px;color:#f0d070;font-size:14px">${d.mergedLoc}</div>`:'')+_gameHtml(g)})),
       ].sort((a,b) => a.start - b.start);
       items.forEach(it => { html += it.html; });
       if (d.warning) {
@@ -1397,7 +1500,7 @@ function renderTraining() {
 
 <script>
 // ===== 靜態頁外殼：分頁切換 + 同步 =====
-const BUILT = {"epoch": 1798805632, "at": "2027-01-01T20:13:52+08:00", "display": "01/01 20:13", "source": "render"};
+const BUILT = {"epoch": 1798881050, "at": "2027-01-02T17:10:50+08:00", "display": "01/02 17:10", "source": "local-file"};
 const SYNC_REPO = 'mastalk1024/tpe-bats-info';
 const SYNC_WORKFLOW = 'sync.yml';
 const TOKEN_KEY = 'tpe_bats_sync_token';
